@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팀리얼 입회원서</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- 팀리얼 입회원서 — index.html 과 같은 폴더에 join.html 로 넣어 올립니다. 주소: (사이트 주소)/join -->
+<style>
+/* ✏️ 수정: 색 — accent 한 줄만 바꾸면 버튼·강조색이 전부 바뀝니다 */
+:root{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on-accent:#111}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,13,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:54px}
+.logo{font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.member{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero{position:relative;padding:56px 0 44px;overflow:hidden}
+.hero .photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,17,.3),var(--bg))}
+.hero .wrap{position:relative;z-index:1}
+.loc{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(21,25,34,.7)}
+h1{font-size:clamp(28px,7.4vw,42px);line-height:1.25;margin:18px 0 12px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--soft);margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+.fact{background:rgba(21,25,34,.85);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:18px}
+.fact span{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn:disabled{opacity:.6}
+.slogan{margin:22px 0 0;font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+section{padding:48px 0}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h2{font-size:clamp(22px,5.6vw,28px);margin:8px 0;line-height:1.3;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+h3{margin:0;font-size:17px}
+.why{display:grid;gap:10px}
+.it{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.it .n{font-weight:800;color:var(--accent);font-size:15px;padding-top:2px}
+.it p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.grid3{display:grid;gap:12px}
+.sport{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sport .ph{height:0;background:#1b2130 center/cover}
+.sport .ph[style]{height:130px}
+.sport .bd{padding:16px}
+.sport h3 small,.tt h3 small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.sport p{margin:6px 0 10px;color:var(--muted);font-size:14.5px}
+.sport ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.sport li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.levels{display:grid;gap:10px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lv .h{display:flex;align-items:baseline;gap:8px}
+.lv .h b{font-size:17px}
+.lv .h span{font-size:12.5px;color:var(--accent);font-weight:700}
+.lv p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 2px;text-align:center;font-weight:700;font-size:13.5px}
+.flow small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.measure{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;background:#1f2533;border-radius:999px;padding:4px 10px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#1b2130}
+.gallery .wide{grid-column:1/-1;aspect-ratio:16/9}
+.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block}
+.coach{display:grid;grid-template-columns:110px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;align-items:start}
+.coach .ph img{width:110px;height:140px;object-fit:cover;border-radius:12px;display:block}
+.role{color:var(--accent);font-size:13px;font-weight:700;margin:2px 0 8px}
+.coach ul{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}
+.tt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.tt.hl{border-color:var(--accent)}
+.tt table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.tt td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.tt td:first-child{width:44%;font-weight:700;font-variant-numeric:tabular-nums}
+.tt td span{color:var(--muted);font-size:13px;margin-left:4px}
+.price{display:grid;gap:10px;margin-top:16px}
+.pcard,.pcard2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
+.plist div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.plist b small{font-weight:500;color:var(--muted);font-size:12px;margin-left:3px}
+.pcard p{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.pcard2{font-size:14.5px;color:var(--soft)}
+.pcard2 b{color:var(--accent)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.step::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:grid;place-items:center}
+.step p{margin:0}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.formsec{background:#0f1218;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.field{margin-bottom:16px}
+.l{display:block;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.l i{color:var(--accent);font-style:normal}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 8px}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.privacy{font-size:13px;color:var(--muted);margin-bottom:16px}
+.privacy summary{cursor:pointer}
+.result{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 18px}
+.result.on{display:block}
+.check{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 12px}
+.check svg{width:28px;height:28px;fill:none;stroke:var(--on-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.result p{color:var(--muted);margin:6px 0 0}
+.result .btns{justify-content:center;margin-top:16px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft);margin:0 0 18px}
+.note ul{margin:6px 0 0;padding-left:18px}
+.place{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.place b{display:block}
+.place span{font-size:14px;color:var(--muted)}
+.place a{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.contact{display:grid;gap:8px;margin-top:14px}
+.contact a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.contact small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px}
+footer a{text-decoration:underline}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,13,17,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.bar .btn-primary{flex:1}
+.call{flex:none;width:54px;padding:0;border-color:var(--line);background:var(--card)}
+.call svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.winter{display:block;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:16px;margin-top:4px}
+.winter .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:3px 10px}
+.winter h3{margin:10px 0 4px;font-size:18px}
+.winter p{margin:0;color:var(--soft);font-size:14.5px}
+.winter .go{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;color:var(--accent)}
+.wlink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:underline}
+.bar .wbtn{flex:none;padding:0 14px;font-size:14px;border-color:var(--accent);color:var(--accent);background:transparent}
+body.mk .bar{display:none}
+body.mk{padding-bottom:0}
+@media(min-width:680px){.grid3{grid-template-columns:repeat(3,1fr)}.facts{grid-template-columns:repeat(4,1fr)}.levels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.bar .btn-primary{padding:0 10px;font-size:15px}.bar .wbtn{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 2026-12 추가: 제목 굵기 · 새 반 표시 · 사업자 정보 */
+h1,h2{font-weight:800;letter-spacing:-.03em}
+.tag-new{display:inline-block;font-size:12px;font-weight:800;color:var(--on-accent);background:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.measure p{margin:10px 0 0;color:var(--muted);font-size:14px}
+.biz{font-size:12px;line-height:1.7;margin-top:10px}
+/* 입회원서 */
+.jh{font-size:18px;margin:30px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.jh small{font-size:13px;color:var(--muted);font-weight:500;margin-left:6px}
+.cq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.cq p{margin:4px 0 12px;color:var(--soft);font-size:14.5px}
+body{padding-bottom:0}
+@media print{:root{--bg:#fff;--card:#fff;--line:#bbb;--ink:#000;--soft:#222;--muted:#444;--accent:#000;--on-accent:#fff}.top,.btn,footer{display:none!important}.formsec{background:#fff;border:0}section{padding:0}body{font-size:12px}.chip span{min-height:28px;font-size:12px}.chip input:checked+span{background:#000;color:#fff}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap in">
+  <a class="logo" href="/"><i></i>TEAM REAL</a>
+  <a class="member" href="/">← 팀리얼 홈</a>
+</div></div>
+
+<section class="formsec" style="border-top:0">
+  <div class="wrap">
+    <span class="eyebrow">MEMBERS</span>
+    <h2>입회원서</h2>
+    <p class="sub">정규반에 등록할 때 보호자님이 한 번만 작성합니다. 3분이면 끝나요. 여기서 고르신 동의 내용은 언제든 바꿀 수 있습니다.</p>
+
+    <form id="join" name="join" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="join">
+      <input type="hidden" name="동의요약" value=""><!-- 접수 메일 맨 위에서 한눈에 보는 줄: 촬영공유 O/X · 홍보 O/X · 소식 O/X -->
+      <input type="hidden" name="작성일" value="">
+      <p class="hidden"><label>bot <input name="bot-field"></label></p>
+
+      <h3 class="jh">1. 수강생</h3>
+      <div class="row2">
+        <div class="field"><label class="l" for="j-name">수강생 이름 <i>*</i></label><input id="j-name" type="text" name="수강생이름" required autocomplete="off"></div>
+        <div class="field"><label class="l" for="j-grade">학년 <i>*</i></label>
+          <select id="j-grade" name="학년" required>
+            <option value="">선택</option>
+            <option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option>
+            <option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>성인</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label class="l" for="j-school">학교 <small style="color:var(--muted);font-weight:500">(선택 · 차량 노선 짜는 데 씁니다)</small></label><input id="j-school" type="text" name="학교" placeholder="예) 덕소초"></div>
+      <div class="field"><label class="l" for="j-cls">등록하는 반 <i>*</i></label><select id="j-cls" name="수강반" required><option value="">선택</option></select></div>
+      <div class="field">
+        <label class="l">차량</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="차량" value="직접 등원" checked><span>직접 올게요</span></label>
+          <label class="chip"><input type="radio" name="차량" value="차량 이용"><span>차량 이용</span></label>
+        </div>
+      </div>
+      <div class="field" id="j-stopBox" style="display:none"><label class="l" for="j-stop">탑승 장소</label><input id="j-stop" type="text" name="탑승장소" placeholder="예) 아이파크상가"></div>
+
+      <h3 class="jh">2. 보호자</h3>
+      <div class="row2">
+        <div class="field"><label class="l" for="j-pname">보호자 이름 <i>*</i></label><input id="j-pname" type="text" name="보호자이름" required autocomplete="name"></div>
+        <div class="field"><label class="l" for="j-ptel">보호자 연락처 <i>*</i></label><input id="j-ptel" type="tel" name="보호자연락처" placeholder="010-0000-0000" inputmode="numeric" pattern="[0-9\-\s]{10,13}" required autocomplete="tel"></div>
+      </div>
+      <div class="field"><label class="l" for="j-etel">비상 연락처 <small style="color:var(--muted);font-weight:500">(선택 · 보호자와 연락이 안 될 때)</small></label><input id="j-etel" type="tel" name="비상연락처" placeholder="010-0000-0000" inputmode="numeric"></div>
+      <div class="field"><label class="l" for="j-note">지도자가 알아야 할 점 <small style="color:var(--muted);font-weight:500">(선택)</small></label><textarea id="j-note" name="알아둘점" placeholder="다친 적이 있는 곳, 조심해야 할 운동, 성격 등 수업에 필요한 내용만 적어 주세요"></textarea></div>
+
+      <h3 class="jh">3. 수업 운영 안내 <small>읽고 확인해 주세요</small></h3>
+      <!-- ✏️ 수정: 운영 규정 — 바뀌면 여기만 고치면 됩니다 -->
+      <div class="note"><b>등록 · 보강 · 환불</b>
+        <ul>
+          <li>다음 달 등록은 매월 23~28일입니다. 이 기간에 등록하면 얼리버드 금액이 적용돼요.</li>
+          <li>보강은 결석·보강 신청서로 신청해 주셔야 잡아 드릴 수 있고, 해당 월 안에 다른 반 시간으로 진행합니다. 다음 달로 이월되지 않습니다.</li>
+          <li>보강 수업은 차량 노선이 달라 차량 지원이 안 될 수 있어요.</li>
+          <li>환불은 관련 법령의 교습비 반환 기준에 따릅니다.</li>
+        </ul>
+      </div>
+      <div class="note"><b>안전</b>
+        <ul>
+          <li>수업 중 다치면 지도자가 응급처치를 하고 바로 보호자님께 연락드립니다. 급한 경우 119에 먼저 연락할 수 있습니다.</li>
+          <li>차량은 정해진 정류장에서만 타고 내립니다. 변경은 수업 전에 알려 주세요.</li>
+        </ul>
+      </div>
+      <label class="agree"><input type="checkbox" name="운영안내확인" value="확인" required><span>등록 · 보강 · 환불 · 안전 안내를 확인했습니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+
+      <h3 class="jh">4. 개인정보</h3>
+      <label class="agree"><input type="checkbox" name="개인정보동의" value="동의" required><span>개인정보 수집·이용에 동의합니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+      <details class="privacy" open><summary>개인정보 처리 안내</summary>
+        <p>수집 항목: 수강생 이름·학년·학교·수강반, 보호자 이름·연락처, 비상 연락처, 탑승 장소<br>이용 목적: 반 배정, 출결·수업 안내, 차량 운행, 교육비 안내, 매달 측정 기록과 성장 카드 전달<br>보유 기간: 수강을 마친 날부터 1년 (그 뒤 파기)<br>처리 위탁: 신청서 접수(Netlify), 교육비 청구(결제선생)<br>동의하지 않으실 수 있으나, 이 경우 등록이 어렵습니다. 문의: 팀리얼 컴퍼니 031-577-8753</p>
+      </details>
+      <label class="agree"><input type="checkbox" name="건강정보동의" value="동의"><span>'지도자가 알아야 할 점'에 적은 건강 관련 내용을 안전한 수업을 위해 쓰는 데 동의합니다. <small style="color:var(--muted)">(적으신 경우만 · 선택)</small></span></label>
+
+      <h3 class="jh">5. 촬영 · 소식 <small>세 가지 모두 하나씩 골라 주세요</small></h3>
+      <p class="sub" style="margin-bottom:14px">동의하지 않으셔도 수업은 똑같이 받습니다. 나중에 바꾸고 싶으면 031-577-8753으로 알려 주세요.</p>
+
+      <div class="cq">
+        <b>① 수업 촬영과 학부모 공유</b>
+        <p>수업을 촬영해 수업 소식과 성장 카드에 씁니다. 같은 반 학부모님께 가는 사진·영상에 우리 아이가 함께 나올 수 있습니다. 보관은 수강을 마친 날부터 1년.</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="촬영공유" value="동의" required><span>동의</span></label>
+          <label class="chip"><input type="radio" name="촬영공유" value="동의 안 함"><span>동의 안 함</span></label>
+        </div>
+      </div>
+      <div class="cq">
+        <b>② 홍보에 쓰기</b>
+        <p>수업 사진·영상을 팀리얼 인스타그램·블로그·홈페이지·안내물에 쓸 수 있습니다. 이름은 함께 적지 않습니다. 내려 달라고 하시면 바로 내립니다.</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="홍보활용" value="동의" required><span>동의</span></label>
+          <label class="chip"><input type="radio" name="홍보활용" value="동의 안 함"><span>동의 안 함</span></label>
+        </div>
+      </div>
+      <div class="cq">
+        <b>③ 특강 · 이벤트 소식 문자</b>
+        <p>방학특강, 대회, 이벤트 소식을 문자·카카오톡으로 받습니다. 수업 일정·휴강·차량 안내는 이것과 상관없이 보내드립니다.</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="소식수신" value="동의" required><span>동의</span></label>
+          <label class="chip"><input type="radio" name="소식수신" value="동의 안 함"><span>동의 안 함</span></label>
+        </div>
+      </div>
+
+      <h3 class="jh">6. 작성 확인</h3>
+      <label class="agree"><input type="checkbox" name="작성자확인" value="보호자 본인" required><span>위 수강생의 보호자(법정대리인) 본인이 직접 작성했습니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+      <button class="btn btn-primary" style="width:100%;margin-top:8px" type="submit">입회원서 제출</button>
+    </form>
+
+    <div class="result" id="jresult">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 class="rt">입회원서가 접수됐어요</h3>
+      <p class="rx">확인 후 반 단톡방 초대와 첫 수업 안내를 드릴게요.</p>
+      <div class="btns">
+        <a class="btn btn-primary hidden sms" href="#">문자로 바로 보내기</a>
+        <a class="btn btn-ghost" href="/">팀리얼 홈으로</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© TEAM REAL · REAL GROWTH, BEYOND SPORTS<div class="biz" id="biz"></div></footer>
+
+<script>
+(function(){
+  /* ✏️ 수정: 연락처 · 반 목록 (index.html 의 CLASSES 와 같게 유지) */
+  var PHONE='01032378753';
+  var BIZ={'팀리얼 사업자등록번호':'176-94-00188', '팀리얼컴퍼니 사업자등록번호':'897-57-00320', 대표:'한겨레', 주소:'남양주시 와부읍 궁촌로64번길 11', 전화:'031-577-8753'};
+  var CLASSES=['월 16시 배드민턴','월 20시 농구 레벨업반','화 18시 농구','수 18시 농구','수 20시 농구','목 18시 농구','금 18시 농구','금 20시 농구 BASE2',
+    '토 11시 농구','토 16시 농구 중등 오픈 게임반','일 11시 농구 중등부','일 16시 농구','토·일 14시 배구 입문','토·일 16시 배구 중급',
+    '토 18시 배드민턴','일 11시 배드민턴','일 18시 배드민턴','화·목 06:30 농구 새벽반','무브먼트 스쿨','기타 · 상담 후 배정'];
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  $('#biz').textContent=Object.keys(BIZ).map(function(k){return k+' '+BIZ[k];}).join(' · ');
+  var form=$('#join'), box=$('#jresult'), sel=$('#j-cls'), q=new URLSearchParams(location.search);
+  CLASSES.forEach(function(c){var o=document.createElement('option');o.textContent=c;sel.appendChild(o);});
+  $$('input[name="차량"]',form).forEach(function(r){r.addEventListener('change',function(){$('#j-stopBox').style.display=(r.checked&&r.value==='차량 이용')?'block':'none';});});
+  function ox(n){var c=$('input[name="'+n+'"]:checked',form);return c&&c.value==='동의'?'O':'X';}
+  function summary(){
+    var fd=new FormData(form),lines=[];
+    fd.forEach(function(v,k){ if(k==='form-name'||k==='bot-field'||!v)return; lines.push(k+': '+v); });
+    return '[팀리얼 입회원서]\n'+lines.join('\n');
+  }
+  var btn=$('button[type=submit]',form), sms=$('.sms',box);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if($('#j-note').value.trim()&&!$('input[name="건강정보동의"]',form).checked){
+      if(!confirm("'지도자가 알아야 할 점'에 건강 관련 내용이 있으면 아래 동의에 체크해 주세요.\n건강 내용이 아니면 [확인]을 눌러 그대로 제출합니다.")) return;
+    }
+    var d=new Date();
+    $('[name="작성일"]',form).value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    $('[name="동의요약"]',form).value='촬영공유 '+ox('촬영공유')+' · 홍보 '+ox('홍보활용')+' · 소식 '+ox('소식수신');
+    btn.disabled=true;btn.textContent='보내는 중...';
+    sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(summary());
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){if(!r.ok)throw 0;sms.classList.add('hidden');})
+      .catch(function(){
+        $('.rt',box).textContent='문자로 한 번만 보내 주세요';
+        $('.rx',box).textContent='온라인 접수가 연결되지 않았어요. 아래 버튼을 누르면 작성 내용이 담긴 문자가 열립니다.';
+        sms.classList.remove('hidden');
+      })
+      .finally(function(){form.classList.add('hidden');box.classList.add('on');box.scrollIntoView({behavior:'smooth',block:'center'});});
+  });
+  if(q.get('c')){ $$('option',sel).forEach(function(o){if(o.textContent===q.get('c'))sel.value=o.textContent;}); }
+})();
+</script>
+</body>
+</html>
