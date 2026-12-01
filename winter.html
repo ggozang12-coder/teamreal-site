@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팀리얼 2027 겨울 방학특강 | 농구·배구·배드민턴 · REAL GROWTH</title>
+<meta name="description" content="남양주 덕소·와부 팀리얼 2027 겨울 방학특강. 농구·배구·배드민턴 주 2회 90분, 차수당 8회. 첫날과 마지막 날 측정으로 아이의 성장을 기록으로 보여드립니다.">
+<meta property="og:title" content="팀리얼 2027 겨울 방학특강 — REAL GROWTH">
+<meta property="og:description" content="진짜 성장은 기록으로 남습니다. 농구·배구·배드민턴 · 주 2회 90분 · 1월 4일 시작">
+<meta property="og:image" content="https://resilient-piroshki-b0579f.netlify.app/img/hero.jpg">
+<meta property="og:url" content="https://resilient-piroshki-b0579f.netlify.app/winter.html">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--
+  ┌─ 겨울 방학특강 전용 페이지 (이 파일 하나로 안내 + 신청서까지 돌아갑니다) ─────────────┐
+  │ 올리는 법: 기존 index.html이 있는 폴더에 이 winter.html을 같이 넣고 폴더째 Netlify에   │
+  │ 올리면 됩니다. 주소는  (사이트주소)/winter.html                                       │
+  │ 신청서 이름은 "winter" — 올린 뒤 Netlify > Forms 에 winter 가 새로 보이면 정상입니다.  │
+  │ 고칠 곳은 "✏️ 수정" 표시를 찾으면 됩니다: 날짜 · 시간표 · 수강료 · 마감일 · 연락처     │
+  └─────────────────────────────────────────────────────────────────────────────────────┘
+-->
+<style>
+/* ✏️ 수정: 색 — accent 한 줄만 바꾸면 버튼·강조색이 전부 바뀝니다 */
+:root{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on-accent:#111}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,13,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:54px}
+.logo{font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.member{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero{position:relative;padding:52px 0 44px;overflow:hidden}
+.hero .photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,17,.3),var(--bg))}
+.hero .wrap{position:relative;z-index:1}
+.loc{display:inline-block;font-size:13px;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:5px 12px;font-weight:800}
+.kicker{margin:18px 0 0;font-size:13px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(28px,7.4vw,42px);line-height:1.25;margin:8px 0 12px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--soft);margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+.fact{background:rgba(21,25,34,.85);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:18px}
+.fact span{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn:disabled{opacity:.6}
+section{padding:48px 0}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h2{font-size:clamp(22px,5.6vw,28px);margin:8px 0;line-height:1.3;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+h3{margin:0;font-size:17px}
+h3 small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.levels{display:grid;gap:10px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lv .h{display:flex;align-items:baseline;gap:8px}
+.lv .h b{font-size:17px}
+.lv .h span{font-size:12.5px;color:var(--accent);font-weight:700}
+.lv p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.proof{margin-top:12px;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:16px}
+.proof p{margin:6px 0 0;color:var(--soft);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;background:#1f2533;border-radius:999px;padding:4px 10px}
+.tt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.tt.hl{border-color:var(--accent)}
+.tt table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.tt td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.tt td:first-child{width:40%;font-weight:700;font-variant-numeric:tabular-nums}
+.tt td span{color:var(--muted);font-size:13px;margin-left:4px}
+.cur{display:grid;gap:10px}
+.cur .tt{margin:0}
+.cur ol{margin:8px 0 0;padding-left:20px;color:var(--soft);font-size:14.5px}
+.cur li{padding:3px 0}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 2px;text-align:center;font-weight:700;font-size:13.5px}
+.flow small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.price{display:grid;gap:10px}
+.pcard,.pcard2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
+.plist div{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.plist b{font-size:17px;font-variant-numeric:tabular-nums}
+.plist s{color:var(--muted);font-size:13.5px;font-weight:500;margin-right:8px}
+.plist em{font-style:normal;font-size:11.5px;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:800;vertical-align:2px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab th,.ptab td{padding:9px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.ptab th{font-size:12.5px;color:var(--muted);font-weight:600}
+.ptab td:first-child,.ptab th:first-child{text-align:left}
+.ptab td:first-child small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.ptab tr.best td{color:var(--accent);font-weight:800}
+.pcard p{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.pcard2{font-size:14.5px;color:var(--soft)}
+.pcard2 b{color:var(--accent)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.step::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:grid;place-items:center}
+.step p{margin:0}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.formsec{background:#0f1218;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.field{margin-bottom:16px}
+.l{display:block;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.l i{color:var(--accent);font-style:normal}
+.l small{color:var(--muted);font-weight:500}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.col{flex-direction:column}
+.chips.col .chip span{width:100%;border-radius:12px;justify-content:space-between;gap:10px;padding:10px 14px;line-height:1.35}
+.chips.col .chip small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.chips.col .chip input:checked+span small{color:var(--on-accent)}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.chip input:disabled+span{opacity:.38;text-decoration:line-through}
+.chip input:disabled{cursor:not-allowed}
+.warn{font-size:13px;color:var(--accent);margin:8px 0 0}
+.ebb{background:var(--accent);color:var(--on-accent);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+.ebb .d{flex:none;background:#111;color:var(--accent);border-radius:12px;padding:8px 12px;font-weight:900;font-size:22px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.ebb .d small{display:block;font-size:11px;font-weight:700;margin-bottom:4px;letter-spacing:.06em}
+.ebb b{display:block;font-size:19px;font-weight:900;line-height:1.25}
+.ebb span{font-size:13.5px;font-weight:700}
+.ebb.off{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.ebb.off .d{display:none}
+@media(max-width:389px){#ebb b{font-size:17px}}
+.eb-off .eb-only{display:none!important}
+.reg-only{display:none}
+.eb-off .reg-only{display:block}
+.eb-off span.reg-only{display:inline}
+.sum{background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;color:var(--soft)}
+.sum b{color:var(--accent);font-size:18px;font-variant-numeric:tabular-nums}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 8px}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.privacy{font-size:13px;color:var(--muted);margin-bottom:16px}
+.privacy summary{cursor:pointer}
+.result{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 18px}
+.result.on{display:block}
+.check{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 12px}
+.check svg{width:28px;height:28px;fill:none;stroke:var(--on-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.result p{color:var(--muted);margin:6px 0 0}
+.result .btns{justify-content:center;margin-top:16px}
+.place{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.place b{display:block}
+.place span{font-size:14px;color:var(--muted)}
+.place a{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.contact{display:grid;gap:8px;margin-top:14px}
+.contact a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.contact small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,13,17,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.bar .btn-primary{flex:1}
+.call{flex:none;width:54px;padding:0;border-color:var(--line);background:var(--card)}
+.call svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:680px){.facts{grid-template-columns:repeat(4,1fr)}.levels{grid-template-columns:repeat(2,1fr)}.cur{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap in">
+  <a class="logo" href="index.html"><i></i>TEAM REAL</a>
+  <a class="member" href="index.html">팀리얼 소개 →</a>
+</div></div>
+
+<!-- 01 HERO -->
+<header class="hero" id="home">
+  <div class="photo" data-bg="img/hero.jpg"></div>
+  <div class="wrap">
+    <span class="loc" id="badge">2027 겨울 방학특강 · 얼리버드 접수 중</span>
+    <p class="kicker">REAL GROWTH</p>
+    <h1>진짜 성장은<br><em>기록으로 남습니다.</em></h1>
+    <p class="lead">첫날 측정하고, 마지막 날 다시 측정합니다.<br>농구 · 배구 · 배드민턴 — 8회 동안 아이가 얼마나 달라졌는지 기록으로 보여드립니다.</p>
+    <!-- ✏️ 수정: 얼리버드 배너 — D-day는 스크립트 EB_END를 따라 자동 계산. 마감 후엔 정가 안내로 자동 전환 -->
+    <a href="#apply" class="ebb" id="ebb" style="margin:0 0 14px">
+      <div class="d"><small>얼리버드</small><i id="ebd" style="font-style:normal">D-0</i></div>
+      <div><b>얼리버드 12월 6일(일)까지</b><span>8회 30,000원 · 두 달 함께 60,000원 할인 · 이후 정가</span></div>
+    </a>
+    <div class="facts">
+      <!-- ✏️ 수정: 한눈에 보는 요약 4칸 -->
+      <div class="fact"><b>1월 4일 시작</b><span>1차 1월 · 2차 2월</span></div>
+      <div class="fact"><b>주 2회 · 90분</b><span>차수당 8회</span></div>
+      <div class="fact"><b>오전 09:30 / 11:00</b><span>월·수 또는 화·목</span></div>
+      <div class="fact"><b>3종목 · 체육관 2곳</b><span>남양주 덕소·와부</span></div>
+    </div>
+    <div class="btns">
+      <a href="#apply" class="btn btn-primary">방학특강 신청하기</a>
+      <a href="#schedule" class="btn btn-ghost">시간표 · 수강료 보기</a>
+    </div>
+  </div>
+</header>
+
+<!-- 02 REAL GROWTH -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">WHY THIS CAMP</span>
+    <h2>방학 8회,<br>네 가지가 함께 자랍니다</h2>
+    <p class="sub">"재미있었다"로 끝나지 않게, 무엇이 자랐는지 확인할 수 있는 방법을 수업에 넣었습니다.</p>
+    <div class="levels">
+      <div class="lv"><div class="h"><b>Physical</b><span>신체의 성장</span></div><p>1회차와 8회차에 같은 체력 측정을 합니다. 방학 한 달의 변화를 숫자로 비교해요.</p></div>
+      <div class="lv"><div class="h"><b>Skill</b><span>기술의 성장</span></div><p>종목별 기술도 같은 방법으로 두 번 측정합니다. 매 회차 주제가 하나씩 쌓이도록 짰습니다.</p></div>
+      <div class="lv"><div class="h"><b>Mental</b><span>마음의 성장</span></div><p>마지막 날은 시합입니다. 배운 것을 경기에서 써 보고, 끝까지 해내는 경험을 합니다.</p></div>
+      <div class="lv"><div class="h"><b>Personal</b><span>태도의 성장</span></div><p>인사, 약속, 팀 안에서의 역할. 수료 때 개인 기록 카드와 지도자 한마디를 전해드립니다.</p></div>
+    </div>
+    <div class="proof">
+      <b>📊 첫날 · 마지막 날 측정</b>
+      <p>체력과 종목 기술을 같은 방법으로 두 번 측정해 개인 기록 카드로 드립니다.</p>
+      <div class="tags"><span>악력</span><span>스쿼트</span><span>버피 테스트</span><span>셔틀런</span><span>종목별 기술 체크</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SCHEDULE -->
+<section id="schedule" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">SCHEDULE</span>
+    <h2>일정과 시간표</h2>
+    <p class="sub">월·수반 또는 화·목반을 골라 주 2회, 한 차수에 8회 수업합니다.</p>
+
+    <!-- ✏️ 수정: 날짜 -->
+    <div class="tt hl"><h3>📅 수업 기간</h3><table>
+      <tr><td>1차 (1월)</td><td>월·수반 1/4 ~ 1/27<br>화·목반 1/5 ~ 1/28</td></tr>
+      <tr><td>2차 (2월)</td><td>월·수반 2/1 ~ 2/24 <span>+ 2/12(금) 보충</span><br>화·목반 2/2 ~ 2/25 <span>+ 2/26(금) 보충</span></td></tr>
+      <tr><td>휴강</td><td>2/8(월) · 2/9(화) <span>설 연휴</span></td></tr>
+    </table></div>
+
+    <!-- ✏️ 수정: 시간표 — 한 줄(<tr>…</tr>)이 한 반입니다 -->
+    <div class="tt"><h3>월 · 수 <small>주 2회</small></h3><table>
+      <tr><td>09:30–11:00</td><td>🏀 농구 초등 저학년 <span>1체육관</span><br>🏐 배구 초·중등 <span>2체육관</span></td></tr>
+      <tr><td>11:00–12:30</td><td>🏀 농구 초등 고학년 <span>1체육관</span><br>🏐 배구 중·고등 <span>2체육관</span></td></tr>
+    </table></div>
+
+    <div class="tt"><h3>화 · 목 <small>주 2회</small></h3><table>
+      <tr><td>09:30–11:00</td><td>🏸 배드민턴 초등 <span>1체육관</span><br>🏀 농구 초등 고학년 <span>2체육관</span></td></tr>
+      <tr><td>11:00–12:30</td><td>🏸 배드민턴 중·고등 <span>1체육관</span><br>🏀 농구 중·고등 <span>2체육관</span></td></tr>
+    </table></div>
+    <p class="sub" style="margin:10px 0 0">지도자 1명당 10명입니다. 10명이 넘으면 지도자를 1명 더 배치해 수준별로 나눠 지도해요(반별 최대 20명). 담당자가 자리를 확인해 안내드립니다.</p>
+  </div>
+</section>
+
+<!-- 04 CURRICULUM -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">CURRICULUM</span>
+    <h2>8회 동안 이렇게 쌓습니다</h2>
+    <p class="sub">처음 하는 아이도, 해 본 아이도 같은 주제 안에서 수준에 맞게 난이도를 조절합니다.</p>
+    <div class="cur">
+      <!-- ✏️ 수정: 회차별 주제 -->
+      <div class="tt"><h3>🏀 농구</h3><ol>
+        <li>사전 측정 · 볼 핸들링</li><li>드리블 · 방향 전환</li><li>패스 · 움직임</li><li>슈팅 폼</li>
+        <li>레이업</li><li>1:1 공격 · 수비</li><li>3:3 공간 활용</li><li>사후 측정 · 3x3 시합</li>
+      </ol></div>
+      <div class="tt"><h3>🏐 배구</h3><ol>
+        <li>사전 측정 · 언더핸드</li><li>리시브 · 풋워크</li><li>오버핸드 패스</li><li>서브</li>
+        <li>스파이크 스텝 · 스윙</li><li>리시브–세트–공격 연결</li><li>수비 위치 · 랠리</li><li>사후 측정 · 미니 리그</li>
+      </ol></div>
+      <div class="tt"><h3>🏸 배드민턴</h3><ol>
+        <li>사전 측정 · 그립</li><li>풋워크 · 기본 스윙</li><li>하이클리어</li><li>드롭 · 헤어핀</li>
+        <li>스매시 · 드라이브</li><li>서비스 · 리시브</li><li>단식 · 복식 운영</li><li>사후 측정 · 리그</li>
+      </ol></div>
+    </div>
+    <div class="flow">
+      <div>워밍업<small>준비</small></div>
+      <div>피지컬<small>풋워크</small></div>
+      <div>기본기<small>복습</small></div>
+      <div>기술<small>오늘의 주제</small></div>
+      <div>게임<small>실전</small></div>
+    </div>
+    <p class="sub" style="margin:10px 0 0">90분을 10분 단위 9블록으로 설계해 매 수업 같은 흐름으로 진행합니다.</p>
+  </div>
+</section>
+
+<!-- 05 PRICE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">TUITION</span>
+    <h2>수강료</h2>
+    <p class="sub">한 차수(주 2회 · 90분 × 8회) 기준, 유소년 방학특강 전용 금액입니다. <span class="eb-only">12월 6일(일)까지 등록하면 얼리버드 금액이 적용돼요.</span><span class="reg-only">얼리버드 기간이 끝나 정가로 접수 중입니다.</span></p>
+    <div class="price">
+      <!-- ✏️ 수정: 수강료 — 금액을 바꾸면 스크립트 맨 위 PRICE도 같은 숫자로 바꿔 주세요 -->
+      <!-- 얼리버드 마감일(스크립트 EB_END)이 지나면 eb-only 표시는 자동으로 숨고 reg-only 표시가 나옵니다 -->
+      <div class="ebb eb-only"><div><b>얼리버드 기간 · 11월 20일(금) ~ 12월 6일(일)</b><span>이 기간에 등록하면 아래 얼리버드 금액 · 12월 7일부터는 정가(취소선 금액)</span></div></div>
+      <div class="pcard eb-only" style="border-color:var(--accent)">
+        <div class="lbl">1차 · 8회 — 얼리버드 12월 6일(일)까지 (정가에서 30,000원 할인)</div>
+        <div class="plist">
+          <div><span>🏀 농구</span><b><s>240,000원</s>210,000원</b></div>
+          <div><span>🏸 배드민턴</span><b><s>270,000원</s>240,000원</b></div>
+          <div><span>🏐 배구</span><b><s>285,000원</s>255,000원</b></div>
+        </div>
+        <p>덕소·와부 차량 운행 포함 · 첫날과 마지막 날 측정, 개인 기록 카드 포함.</p>
+      </div>
+      <div class="pcard reg-only" style="border-color:var(--accent)">
+        <div class="lbl">1차 · 8회 — 정가</div>
+        <div class="plist">
+          <div><span>🏀 농구</span><b>240,000원</b></div>
+          <div><span>🏸 배드민턴</span><b>270,000원</b></div>
+          <div><span>🏐 배구</span><b>285,000원</b></div>
+        </div>
+        <p>덕소·와부 차량 운행 포함 · 첫날과 마지막 날 측정, 개인 기록 카드 포함.</p>
+      </div>
+      <!-- ✏️ 수정: 등록 방법별 금액표 (단위: 만원) -->
+      <div class="pcard eb-only">
+        <div class="lbl">등록 방법별 수강료 · 12월 6일까지 등록 기준 (만원)</div>
+        <table class="ptab">
+          <tr><th>등록 방법</th><th>농구</th><th>배드민턴</th><th>배구</th></tr>
+          <tr class="best"><td>1·2차 함께 · 16회<small>두 달 모두 얼리버드 · 2월 자리 확정</small></td><td>42</td><td>48</td><td>51</td></tr>
+          <tr><td>1차 + 2차 6회 · 14회<small>2차는 원하는 날짜만</small></td><td>39</td><td>44.4</td><td>47.1</td></tr>
+          <tr><td>1차 + 2차 4회 · 12회</td><td>33</td><td>37.6</td><td>39.9</td></tr>
+          <tr><td>1차 + 2차 2회 · 10회</td><td>27</td><td>30.8</td><td>32.7</td></tr>
+          <tr><td>1차만 · 8회</td><td>21</td><td>24</td><td>25.5</td></tr>
+          <tr><td>2차만 · 8회<small>정가</small></td><td>24</td><td>27</td><td>28.5</td></tr>
+        </table>
+        <p>두 달을 따로 등록하면 2차는 정가라, 함께 등록하는 쪽이 30,000원 저렴합니다. 16회가 어려우면 1차 8회에 2차 수업을 2회 단위로 더할 수 있어요(추가 1회 — 농구 30,000원 · 배드민턴 34,000원 · 배구 36,000원, 자리가 있는 반에서 날짜를 미리 정합니다). 얼리버드가 끝난 뒤에는 정가로 12월 28일(월)까지 신청을 받고, 정원이 차면 먼저 마감합니다.</p>
+      </div>
+      <div class="pcard reg-only">
+        <div class="lbl">등록 방법별 수강료 · 정가 (만원)</div>
+        <table class="ptab">
+          <tr><th>등록 방법</th><th>농구</th><th>배드민턴</th><th>배구</th></tr>
+          <tr><td>1·2차 함께 · 16회</td><td>48</td><td>54</td><td>57</td></tr>
+          <tr><td>1차 + 2차 6회 · 14회</td><td>42</td><td>47.4</td><td>50.1</td></tr>
+          <tr><td>1차 + 2차 4회 · 12회</td><td>36</td><td>40.6</td><td>42.9</td></tr>
+          <tr><td>1차 + 2차 2회 · 10회</td><td>30</td><td>33.8</td><td>35.7</td></tr>
+          <tr><td>1차만 · 8회</td><td>24</td><td>27</td><td>28.5</td></tr>
+          <tr><td>2차만 · 8회</td><td>24</td><td>27</td><td>28.5</td></tr>
+        </table>
+        <p>2차 추가 1회 — 농구 30,000원 · 배드민턴 34,000원 · 배구 36,000원. 정원이 차면 먼저 마감하고 대기 접수를 받습니다.</p>
+      </div>
+      <div class="pcard2">
+        <b>결제 방법</b><br>
+        <!-- ✏️ 수정: 결제 수단 — 결제선생 청구서에서 지역화폐 카드 결제가 되는지 확인 후 문구 조정 -->
+        자리를 확인한 뒤 <b>결제선생 모바일 청구서</b>를 카카오 알림톡으로 보내드려요. 청구서에서 카드·간편결제로 바로 결제할 수 있고, 계좌 이체(현금영수증 발행)도 가능합니다. 반별 정원이 차면 먼저 마감되고, 결제까지 마쳐야 자리가 확정돼요.
+      </div>
+    </div>
+    <a href="#apply" class="btn btn-primary" style="width:100%;margin-top:18px">희망 반 선택하고 예상 수강료 확인하기 →</a>
+  </div>
+</section>
+
+<!-- 06 HOW -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">HOW TO JOIN</span>
+    <h2>신청은 3단계</h2>
+    <div class="steps">
+      <div class="step"><p>아래 <b>신청서</b>에서 등록 기간과 반 선택</p></div>
+      <div class="step"><p>자리 확인 후 <b>결제선생 청구서</b>(카카오 알림톡) 받기</p></div>
+      <div class="step"><p>결제하면 <b>자리 확정</b> · 개강 전 셔틀 시간 안내</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>운동이 처음인데 따라갈 수 있을까요?</summary><p>네. 1회차에 기본 자세부터 시작하고, 같은 주제 안에서 수준에 맞게 난이도를 나눠 진행합니다.</p></details>
+    <details class="faq"><summary>한 반에 몇 명이 함께하나요?</summary><p>지도자 1명이 10명까지 맡아요. 10명이 넘으면 지도자를 1명 더 배치해 수준별로 나눠 지도합니다. 반별 최대 20명입니다.</p></details>
+    <details class="faq"><summary>차량 운행이 되나요?</summary><p>덕소·와부 주요 정류장을 운행합니다. 신청서에 탑승 장소를 적어 주시면 개강 전에 시간을 안내드려요. 그 외 지역은 신청 인원을 보고 안내드립니다.</p></details>
+    <details class="faq"><summary>정규반을 다니고 있는데 같이 들을 수 있나요?</summary><p>네, 오전 특강과 기존 정규반을 함께 들을 수 있습니다. 신청서에 '기존 회원'으로 표시해 주세요.</p></details>
+    <details class="faq"><summary>1월과 2월을 같이 등록할 수 있나요?</summary><p>네. 신청서에서 '1·2차 함께'를 고르면 됩니다. <span class="eb-only">12월 6일까지 함께 등록하면 두 달 모두 얼리버드 금액이 적용되고 2월 자리도 미리 확정돼요. 1월만 먼저 듣고 2차를 따로 신청하면 2차는 정가라, 함께 등록하는 쪽이 30,000원 저렴합니다.</span><span class="reg-only">함께 등록하면 2월 자리도 미리 확정돼요.</span></p></details>
+    <details class="faq"><summary>16회를 다 나오기 어려운데요?</summary><p>1차 8회에 2차 수업을 2회·4회·6회만 더해 10회·12회·14회로 등록할 수 있어요. 신청서에서 '1차 8회 + 2차 일부'를 고르고 2차에 나올 날짜를 적어 주세요. 자리가 있는 반에서 날짜를 확정해 안내드립니다.</p></details>
+    <details class="faq"><summary>두 종목을 같이 들어도 되나요?</summary><p>됩니다. 예를 들어 월·수 배구와 화·목 배드민턴처럼 요일이 다른 반을 함께 고르거나, 같은 날 09:30과 11:00 반을 이어서 들을 수 있어요.</p></details>
+    <details class="faq"><summary>결석하면 어떻게 되나요?</summary><p>수업 전날까지 <a href="index.html#makeup" style="color:var(--accent);text-decoration:underline">결석·보강 신청서</a>나 문자로 알려 주시면 정해진 보강일(1차 1/29 · 2차 2/19)에 보강을 신청할 수 있어요. 2/22~2/26 결석에 대한 보강은 별도 안내드립니다. 자세한 내용은 아래 보강 · 환불 안내를 확인해 주세요.</p></details>
+    <details class="faq"><summary>보호자는 어디서 기다리나요?</summary><p>1체육관 수업은 1체육관 2층 대기실에서, 2체육관 수업은 바로 옆 3체육관 대기실에서 기다리실 수 있어요.</p></details>
+  </div>
+</section>
+
+<!-- 07-2 RULES (✏️ 수정: 보강 · 환불 규정) -->
+<section style="padding-top:0" id="rules">
+  <div class="wrap">
+    <span class="eyebrow">RULES</span>
+    <h2>보강 · 환불 안내</h2>
+    <p class="sub">신청 전에 꼭 확인해 주세요.</p>
+    <div class="tt"><h3>보강</h3><table>
+      <tr><td>보강일</td><td>기본 보강일은 1차 1/29(금) · 2차 2/19(금)입니다.<br><span>2/22~2/26 결석에 대한 보강 일정·방법은 별도 안내(미정). 정확한 시간·장소는 개별 안내합니다.</span></td></tr>
+      <tr><td>신청</td><td>수업 전날까지 <a href="index.html#makeup" style="text-decoration:underline">결석·보강 신청서</a>로 결석을 알려 주셔야 보강 대상이 됩니다. 당일 통보·무단결석은 보강이 없어요.</td></tr>
+      <tr><td>횟수</td><td>한 차수에 보강 수업 1회입니다. 여러 번 결석해도 보강일 수업 1회로 진행해요.</td></tr>
+      <tr><td>이월</td><td>쓰지 못한 보강은 다음 차수로 넘기거나 환불로 바꾸지 않습니다.</td></tr>
+      <tr><td>차량</td><td>보강일은 차량 운행이 없을 수 있어요.</td></tr>
+      <tr><td>휴강</td><td>팀리얼 사정으로 수업을 못 하면 보충 수업을 하고, 보충이 어려우면 그 회차 금액을 환불합니다.</td></tr>
+    </table></div>
+    <div class="tt"><h3>환불</h3><table>
+      <tr><td>12월 28일까지</td><td>전액 환불</td></tr>
+      <tr><td>12월 29일 ~ 개강 전</td><td>낸 금액의 10%를 빼고 환불</td></tr>
+      <tr><td>개강 후</td><td>낸 금액 − 수업한 회차 금액 − 위약금(낸 금액의 10%)<br><span style="margin-left:0">예) 농구 1차 210,000원, 3회 수업 후 → 110,250원 환불</span></td></tr>
+      <tr><td>1·2차 함께 등록</td><td>16회를 한 번의 등록으로 계산합니다.<br><span style="margin-left:0">예) 농구 420,000원, 1차 8회 수업 후 → 168,000원 환불</span></td></tr>
+      <tr><td>반이 열리지 않을 때</td><td>인원이 모이지 않아 반이 열리지 않으면 전액 환불하거나 다른 반으로 옮겨 드립니다.</td></tr>
+      <tr><td>부상 · 질병</td><td>진단서가 있으면 남은 회차 금액을 위약금 없이 환불합니다.</td></tr>
+      <tr><td>처리</td><td>요청일부터 3영업일 안에 결제한 수단으로 돌려드립니다. 결석은 환불 사유가 아니며 보강으로 진행해요.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- 08 APPLY -->
+<section class="formsec" id="apply">
+  <div class="wrap">
+    <span class="eyebrow">APPLY</span>
+    <h2>방학특강 신청</h2>
+    <p class="sub">약 1분이면 신청할 수 있어요. 신청은 예약·결제 확정이 아닙니다. 담당자가 정원 확인 후 결제 안내를 보내드립니다.</p>
+
+    <form id="winter" name="winter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="winter">
+      <input type="hidden" name="결제선생" value=""><!-- 알림 메일 맨 위: 결제선생 청구서에 붙여 넣을 한 줄 (자동 작성) -->
+      <input type="hidden" name="반" id="w-class-summary" value="">
+      <input type="hidden" name="유입" value="direct">
+      <input type="hidden" name="예상수강료" value="">
+      <input type="hidden" name="적용금액" value="">
+      <p class="hidden"><label>bot <input name="bot-field"></label></p>
+
+      <div class="field">
+        <label class="l">등록 방법 <i>*</i></label>
+        <div class="chips col">
+          <label class="chip"><input type="radio" name="차수" value="1·2차 함께 16회" data-t="12" checked><span>1·2차 함께 · 16회 <small>두 달 얼리버드</small></span></label>
+          <label class="chip"><input type="radio" name="차수" value="1차 + 2차 일부" data-t="1p"><span>1차 8회 + 2차 일부 <small>10회 · 12회 · 14회</small></span></label>
+          <label class="chip"><input type="radio" name="차수" value="1차만 8회" data-t="1"><span>1차만 · 8회 <small>1월</small></span></label>
+          <label class="chip"><input type="radio" name="차수" value="2차만 8회" data-t="2"><span>2차만 · 8회 <small>2월 · 정가</small></span></label>
+        </div>
+      </div>
+      <div id="addBox" style="display:none">
+        <div class="row2">
+          <div class="field"><label class="l" for="w-add">2차 추가 횟수</label>
+            <select id="w-add" name="2차추가횟수">
+              <option value="2">2회 (총 10회)</option><option value="4" selected>4회 (총 12회)</option><option value="6">6회 (총 14회)</option>
+            </select>
+          </div>
+          <div class="field"><label class="l" for="w-days">2차 희망 날짜</label><input id="w-days" type="text" name="2차희망날짜" placeholder="예) 2/1, 2/3, 2/15, 2/17"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="l">반 선택 <i>*</i> <small>(여러 반 선택 가능)</small></label>
+        <!-- ✏️ 수정: 반 목록 — value는 신청 기록에 남는 이름, data-s는 종목(수강료 계산용: bb 농구 / vb 배구 / bm 배드민턴) -->
+        <div class="chips col">
+          <label class="chip"><input type="checkbox" data-class="1" data-s="bb" value="월수 09:30 농구 초등 저학년"><span>🏀 농구 초등 저학년 <small>월·수 09:30 · 1체육관</small></span></label>
+          <label class="chip"><input type="checkbox" data-class="1" data-s="bb" value="월수 11:00 농구 초등 고학년"><span>🏀 농구 초등 고학년 <small>월·수 11:00 · 1체육관</small></span></label>
+          <label class="chip"><input type="checkbox" data-class="1" data-s="bb" value="화목 09:30 농구 초등 고학년"><span>🏀 농구 초등 고학년 <small>화·목 09:30 · 2체육관</small></span></label>
+          <label class="chip"><input type="checkbox" data-class="1" data-s="bb" value="화목 11:00 농구 중고등"><span>🏀 농구 중·고등 <small>화·목 11:00 · 2체육관</small></span></label>
+          <label class="chip"><input type="checkbox" data-class="1" data-s="vb" value="월수 09:30 배구 초중등"><span>🏐 배구 초·중등 <small>월·수 09:30 · 2체육관</small></span></label>
+          <label class="chip"><input type="checkbox" data-class="1" data-s="vb" value="월수 11:00 배구 중고등"><span>🏐 배구 중·고등 <small>월·수 11:00 · 2체육관</small></span></label>
+          <label class="chip"><input type="checkbox" data-class="1" data-s="bm" value="화목 09:30 배드민턴 초등"><span>🏸 배드민턴 초등 <small>화·목 09:30 · 1체육관</small></span></label>
+          <label class="chip"><input type="checkbox" data-class="1" data-s="bm" value="화목 11:00 배드민턴 중고등"><span>🏸 배드민턴 중·고등 <small>화·목 11:00 · 1체육관</small></span></label>
+        </div>
+      </div>
+
+      <p class="warn" id="clash" hidden>같은 요일·같은 시간 반은 하나만 고를 수 있어요. 겹치는 반은 흐리게 표시됩니다.</p>
+
+      <div class="sum" id="sum" role="status" aria-live="polite">반을 고르면 예상 수강료가 여기에 보여요.</div>
+
+      <div class="row2">
+        <div class="field"><label class="l" for="w-name">수강생 이름 <i>*</i></label><input id="w-name" type="text" name="이름" required autocomplete="name"></div>
+        <div class="field"><label class="l" for="w-grade">학년 <i>*</i> <small>(2027년 기준)</small></label>
+          <select id="w-grade" name="학년" required>
+            <option value="">선택</option>
+            <option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option>
+            <option>중1</option><option>중2</option><option>중3</option><option>고등학생</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label class="l" for="w-tel">보호자 연락처 <i>*</i></label><input id="w-tel" type="tel" name="연락처" placeholder="010-0000-0000" inputmode="numeric" pattern="[0-9\-\s]{10,13}" required autocomplete="tel"></div>
+      <div class="field">
+        <label class="l">팀리얼 수강 여부</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="회원구분" value="기존 회원"><span>기존 회원</span></label>
+          <label class="chip"><input type="radio" name="회원구분" value="처음" checked><span>처음이에요</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="l">운동 경험 <small>(수준별 배정 참고)</small></label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="경험" value="처음"><span>처음이에요</span></label>
+          <label class="chip"><input type="radio" name="경험" value="조금"><span>조금 해봤어요</span></label>
+          <label class="chip"><input type="radio" name="경험" value="꾸준히"><span>꾸준히 했어요</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="l">차량</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="차량" value="직접 등원" checked><span>직접 올게요</span></label>
+          <label class="chip"><input type="radio" name="차량" value="탑승 희망"><span>차량 탑승 희망</span></label>
+        </div>
+      </div>
+      <div class="field" id="stopBox" style="display:none"><label class="l" for="w-stop">탑승 장소</label><input id="w-stop" type="text" name="탑승장소" placeholder="예) 아이파크상가"></div>
+      <div class="field"><label class="l" for="w-src">어디서 보고 오셨나요?</label>
+        <select id="w-src" name="알게된경로">
+          <option value="">선택</option>
+          <option>반 단톡 공지</option><option>인스타그램</option><option>네이버</option><option>당근</option><option>카카오톡</option><option>지인 소개</option><option>현수막·전단</option><option>기타</option>
+        </select>
+      </div>
+      <div class="field"><label class="l" for="w-q">문의 · 전달 사항</label><textarea id="w-q" name="문의" placeholder="함께 듣는 친구·형제, 궁금한 점 등을 적어 주세요"></textarea></div>
+      <label class="agree"><input type="checkbox" name="개인정보동의" value="동의" required><span>개인정보 수집·이용에 동의합니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+      <label class="agree"><input type="checkbox" name="촬영공유동의" value="동의"><span>수업 사진·영상 촬영과 <b>학부모 공유</b>에 동의합니다. <small style="color:var(--muted)">(선택)</small></span></label>
+      <label class="agree"><input type="checkbox" name="홍보활용동의" value="동의"><span>사진·영상을 팀리얼 <b>홍보</b>(인스타·블로그)에 써도 됩니다. <small style="color:var(--muted)">(선택)</small></span></label>
+      <label class="agree"><input type="checkbox" name="소식수신동의" value="동의"><span>특강·이벤트 소식을 문자로 받겠습니다. <small style="color:var(--muted)">(선택)</small></span></label>
+      <label class="agree"><input type="checkbox" name="규정확인" value="확인" required><span><a href="#rules" style="text-decoration:underline">보강 · 환불 안내</a>를 확인했습니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+      <details class="privacy"><summary>개인정보 처리 안내</summary>
+        <p>수집 항목: 수강생 이름, 학년, 보호자 연락처, 탑승 장소, 문의 내용<br>이용 목적: 방학특강 반 배정, 결제·셔틀·수업 안내 연락 (선택 동의 시 다음 특강·이벤트 소식 문자 안내)<br>보유 기간: 수집일로부터 1년 (등록하지 않으면 1년 후 파기)<br>문의: 팀리얼 컴퍼니 010-3237-8753</p>
+      </details>
+      <button class="btn btn-primary" style="width:100%" type="submit">신청하기</button>
+    </form>
+
+    <div class="result" id="result">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 class="rt">신청이 접수됐어요</h3>
+      <p class="rx">자리를 확인한 뒤 결제 안내를 보내드릴게요.</p>
+      <div class="btns">
+        <a class="btn btn-primary hidden sms" href="#">문자로 바로 보내기</a>
+        <button class="btn btn-ghost again" type="button">한 명 더 신청하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 LOCATION -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">LOCATION</span>
+    <h2>오시는 길</h2>
+    <div class="place"><div><b>1체육관</b><span>남양주시 와부읍 궁촌로64번길 11</span></div><a href="https://naver.me/5oiNptja" target="_blank" rel="noopener">지도</a></div>
+    <div class="place"><div><b>2체육관</b><span>남양주시 와부읍 궁촌로 70</span></div><a href="https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%20%EA%B6%81%EC%B4%8C%EB%A1%9C%2070" target="_blank" rel="noopener">지도</a></div>
+    <div class="place"><div><b>학부모 대기실</b><span>1체육관 2층 · 3체육관(2체육관 바로 옆)</span></div></div>
+    <div class="contact">
+      <a href="tel:01032378753">전화 상담<small>010-3237-8753</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>TEAMREAL · REAL GROWTH, BEYOND SPORTS.<br>운동을 넘어, 진정한 성장으로.</footer>
+
+<div class="bar"><div class="in">
+  <a href="#apply" class="btn btn-primary" id="barBtn">방학특강 신청하기</a>
+  <a href="tel:01032378753" class="btn call" aria-label="전화 상담"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+</div></div>
+
+<script>
+(function(){
+  /* ✏️ 수정: 연락처 · 종목별 수강료(한 차수 8회, 원) · 얼리버드 마감일 — 위 수강료 표와 같은 값으로 맞춰 주세요 */
+  var PHONE='01032378753';
+  var PRICE={bb:{eb:210000,reg:240000,add:30000}, vb:{eb:255000,reg:285000,add:36000}, bm:{eb:240000,reg:270000,add:34000}};  /* eb 얼리버드 · reg 정가 · add 2차 추가 1회 */
+  var EB_END='2026-12-06';   /* 이 날짜 밤 12시까지 얼리버드. 2차만 따로 등록은 항상 정가 */
+  var APPLY_END='2026-12-28'; /* 정가 접수 마감일 — 지나면 상단 배지가 '잔여석 문의'로 바뀝니다(신청서는 계속 열림) */
+
+  var q=new URLSearchParams(location.search);
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function won(n){return n.toLocaleString('ko-KR')+'원';}
+
+  /* 사진: img 폴더에 hero.jpg가 있으면 보이고, 없으면 비워 둠 */
+  $$('[data-bg]').forEach(function(el){var i=new Image();i.onload=function(){el.style.backgroundImage='url('+el.dataset.bg+')'};i.src=el.dataset.bg;});
+
+  var form=$('#winter'), box=$('#result'), sum=$('#sum');
+  var src=q.get('src')||(document.referrer.indexOf('instagram')>-1?'instagram':'direct');
+  function setSrc(){$('[name="유입"]',form).value=src;}
+  setSrc();
+
+  /* 예상 수강료 — 등록 방법별 계산. 얼리버드 마감이 지나면 1차·함께 등록도 정가 */
+  function isEB(){return new Date()<=new Date(EB_END+'T23:59:59+09:00');}
+  function before(d){return new Date()<=new Date(d+'T23:59:59+09:00');}
+  /* 얼리버드가 끝나면 얼리버드 표시를 숨기고 정가 표시로 자동 전환 */
+  if(!isEB()){
+    document.body.classList.add('eb-off');
+    var bd=$('#badge'); bd.textContent=before(APPLY_END)?'2027 겨울 방학특강 · 정가 접수 중 (12/28까지)':'2027 겨울 방학특강 · 잔여석 문의';
+    var o=$('input[name="차수"][data-t="12"]+span small'); if(o) o.textContent='16회 한 번에';
+  }
+
+  /* 얼리버드 D-day 배너 + 하단 버튼 */
+  (function(){
+    var end=new Date(EB_END+'T23:59:59+09:00'), now=new Date(), eb=$('#ebb');
+    if(now<=end){
+      var days=Math.floor((end-now)/86400000), d=days<=0?'오늘 마감':'D-'+days;
+      $('#ebd').textContent=d; $('#barBtn').textContent='방학특강 신청 · 얼리버드 '+d;
+    }else{
+      eb.classList.add('off');
+      eb.querySelector('b').textContent=before(APPLY_END)?'얼리버드 마감 · 정가 접수 중':'정가 접수 마감 · 잔여석 문의';
+      eb.querySelector('span').textContent=before(APPLY_END)?'12월 28일(월)까지 신청받고, 정원이 차면 먼저 마감합니다':'남은 자리는 전화나 신청서로 문의해 주세요';
+    }
+  })();
+
+  /* 같은 요일·같은 시간 반 중복 선택 막기 (value 앞 두 단어 '월수 09:30'이 같으면 겹침) */
+  function slot(i){return i.value.split(' ').slice(0,2).join(' ');}
+  function clash(){
+    var picks=$$('input[data-class="1"]',form), taken={}, any=false;
+    picks.forEach(function(i){if(i.checked)taken[slot(i)]=i;});
+    picks.forEach(function(i){var t=taken[slot(i)]; i.disabled=!!t&&t!==i; if(i.disabled)any=true;});
+    $('#clash').hidden=!any;
+  }
+  function calc(){
+    var t=($('input[name="차수"]:checked',form)||{dataset:{}}).dataset.t;
+    var picks=$$('input[data-class="1"]:checked',form), eb=isEB(), n=Number($('#w-add').value)||0;
+    $('#addBox').style.display=(t==='1p')?'block':'none';
+    $('#w-add').disabled=$('#w-days').disabled=(t!=='1p');   /* '1차 + 2차 일부'가 아니면 신청 기록에 남기지 않음 */
+    $('#w-days').required=(t==='1p');
+    var total=0, reg=0;
+    $('#w-class-summary').value=picks.map(function(i){return i.value;}).join(' / ');
+    picks.forEach(function(i){
+      var p=PRICE[i.dataset.s]; if(!p)return; var one=eb?p.eb:p.reg;
+      if(t==='12'){total+=one*2; reg+=p.reg*2;}
+      else if(t==='1'){total+=one; reg+=p.reg;}
+      else if(t==='1p'){total+=one+p.add*n; reg+=p.reg+p.add*n;}
+      else if(t==='2'){total+=p.reg; reg+=p.reg;}
+    });
+    $('[name="예상수강료"]',form).value=total?won(total):'';
+    $('[name="적용금액"]',form).value=total?((total<reg)?'얼리버드':'정가'):'';
+    if(!picks.length){sum.innerHTML='반을 고르면 예상 수강료가 여기에 보여요.';return;}
+    var terms={'12':'1·2차 함께 (16회)','1':'1차 (8회)','1p':'1차 8회 + 2차 '+n+'회 (총 '+(8+n)+'회)','2':'2차 (8회)'}[t];
+    sum.innerHTML='선택: '+picks.length+'개 반 · '+terms+'<br>예상 수강료 <b>'+won(total)+'</b>'
+      +(total<reg?' <s style="color:var(--muted);font-size:13.5px">'+won(reg)+'</s><br><span style="font-size:13.5px">얼리버드 적용 · '+won(reg-total)+' 할인</span>':'<br><span style="font-size:13.5px">정가 적용</span>')
+      +'<br><span style="color:var(--muted);font-size:13px">자리 확인 후 결제 안내를 보내드립니다.</span>';
+  }
+  $('#w-add').addEventListener('change',calc);
+  $$('input[name="차수"],input[data-class="1"]',form).forEach(function(i){i.addEventListener('change',function(){clash();calc();});});
+  $$('input[name="차량"]',form).forEach(function(r){r.addEventListener('change',function(){$('#stopBox').style.display=(r.checked&&r.value==='탑승 희망')?'block':'none';});});
+
+  function summary(){
+    var fd=new FormData(form),lines=[],seen={};
+    fd.forEach(function(v,k){ if(k==='form-name'||k==='bot-field'||!v)return; if(seen[k]){seen[k].v+=', '+v;return;} seen[k]={k:k,v:v};lines.push(seen[k]); });
+    return '[팀리얼 방학특강 신청]\n'+lines.map(function(o){return o.k+': '+o.v}).join('\n');
+  }
+
+  /* 신청서 보내기 (Netlify Forms) — 접수가 안 되면 문자로 보낼 수 있게 */
+  var btn=$('button[type=submit]',form), label=btn.textContent, sms=$('.sms',box);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!$('input[data-class="1"]:checked',form)){alert('반을 하나 이상 선택해 주세요.');return;}
+    calc(); // 메일/Netlify 저장에 모든 선택 반을 한 개 필드로 요약
+    /* 결제선생 청구서용 한 줄: 학생 · 보호자 번호 · 금액 · 청구사유 */
+    var tt=($('input[name="차수"]:checked',form)||{}).value||'';
+    $('[name="결제선생"]',form).value=[$('#w-name').value.trim(),$('#w-tel').value.trim(),$('[name="예상수강료"]',form).value,'2027 겨울특강 '+tt+' ('+$('#w-class-summary').value+')'].join(' · ');
+    btn.disabled=true;btn.textContent='보내는 중...';
+    sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(summary());
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){if(!r.ok)throw 0;$('.rt',box).textContent='신청이 접수됐어요';$('.rx',box).textContent='자리를 확인한 뒤 결제 안내를 보내드릴게요.';sms.classList.add('hidden');})
+      .catch(function(){
+        $('.rt',box).textContent='문자로 한 번만 보내 주세요';
+        $('.rx',box).textContent='온라인 접수가 연결되지 않았어요. 아래 버튼을 누르면 작성 내용이 담긴 문자가 열립니다.';
+        sms.classList.remove('hidden');
+      })
+      .finally(function(){
+        form.classList.add('hidden');box.classList.add('on');
+        btn.disabled=false;btn.textContent=label;
+        box.scrollIntoView({behavior:'smooth',block:'center'});
+        form.reset();setSrc();clash();calc();$('#stopBox').style.display='none';
+      });
+  });
+  $('.again',box).addEventListener('click',function(){form.classList.remove('hidden');box.classList.remove('on');form.scrollIntoView({behavior:'smooth'});});
+
+  calc();
+})();
+</script>
+</body>
+</html>

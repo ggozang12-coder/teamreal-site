@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TEAM REAL | REAL GROWTH 성장 기록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!-- 자동 생성 파일입니다. 직접 고치지 말고 성장기록부 엑셀을 고친 뒤 다시 생성하세요. -->
+<style>
+/* 종목별 색: 농구 검정·노랑 / 배구 흰색·파랑 / 배드민턴 초록·흰색 — STUDENT.sport로 자동 선택 */
+:root{--bg:#f4f7fc;--card:#fff;--line:#dbe4f3;--ink:#0f1f3d;--soft:#33476b;--muted:#6b7a96;--acc:#1d5fd1;--acc-soft:#e6efff;--on-acc:#fff;--up:#14824a;--down:#c2410c}
+body.bb{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--acc:#ffd23f;--acc-soft:#2a2614;--on-acc:#111;--up:#7ee2a8;--down:#ff9b7a}
+body.bm{--bg:#f3faf5;--card:#fff;--line:#d5eadb;--ink:#0d2b1a;--soft:#2c4a38;--muted:#678274;--acc:#15924f;--acc-soft:#e3f5ea;--on-acc:#fff;--up:#15924f;--down:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.private{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.sample{background:var(--acc-soft);color:var(--acc);font-weight:800;font-size:12.5px;border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.hero{background:var(--acc);color:var(--on-acc);border-radius:20px;padding:20px}
+.hero small{font-size:12px;letter-spacing:.16em;font-weight:800;opacity:.85}
+.hero h1{margin:6px 0 2px;font-size:clamp(24px,6.6vw,32px);line-height:1.25;letter-spacing:-.02em}
+.hero p{margin:0;opacity:.9;font-size:14.5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pills span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px}
+body.bb .pills span{background:rgba(0,0,0,.12)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi>span{font-size:12.5px;color:var(--muted)}
+h2{font-size:18px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+h2 small{font-size:12.5px;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.m{padding:10px 0;border-top:1px solid var(--line)}
+.m:first-of-type{border-top:0;padding-top:0}
+.m .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.m .h b{font-size:15px}
+.m .h em{font-style:normal;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}.same{color:var(--muted)}
+.bars{margin-top:6px;display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:42px 1fr 64px;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i u{display:block;height:100%;border-radius:6px;background:var(--muted);opacity:.55}
+.bar.now i u{background:var(--acc);opacity:1}
+.bar.now{color:var(--ink);font-weight:700}
+.bar span:last-child{text-align:right}
+.skill{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+.skill:first-child{border-top:0}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.coach{display:flex;gap:12px;align-items:flex-start}
+.coach .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-weight:900}
+.coach p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tl{position:relative;padding-left:18px}
+.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;margin-bottom:12px}
+.ev:before{content:"";position:absolute;left:-17px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.ev .d{font-size:12.5px;color:var(--muted);font-weight:700}
+.ev b{display:block;font-size:15px}
+.ev p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.ev a{display:inline-flex;margin-top:6px;font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.task{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.task input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.task label{flex:1}
+.task small{display:block;color:var(--muted);font-size:12.5px}
+.prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:10px}
+.prog u{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.news{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.news .t{font-size:12px;font-weight:800;color:var(--acc)}
+.news b{display:block}
+.news span.go{flex:none;font-weight:800;color:var(--acc)}
+.share{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--acc-soft);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;cursor:pointer;width:100%;font:inherit;color:var(--ink);text-align:left}
+.share b{display:block;font-size:15.5px}.share small{color:var(--muted);font-size:12.5px}
+.share .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-size:20px}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+.pbtn.main{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.on{display:flex}.modal .in{background:var(--card);border-radius:20px;padding:14px;max-width:380px;width:100%}
+.modal img{width:100%;border-radius:12px;display:block}
+.modal p{font-size:12.5px;color:var(--muted);margin:8px 0 0;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="logo" href="../growth.html"><i></i>TEAM REAL</a><span class="private">🔒 가족 전용</span></div>
+  <div class="sample" id="sample">견본 · 가상 학생으로 만든 예시 화면입니다</div>
+  <header class="hero">
+    <small>REAL GROWTH · 성장 기록</small>
+    <h1 id="name"></h1>
+    <p id="sub"></p>
+    <div class="pills" id="pills"></div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <button class="share" id="shareBtn" type="button"><span><b>🏅 이번 달 성장 카드 만들기</b><small>이름은 가리고 성장한 기록만 담아요 · 인스타·카톡 공유</small></span><span class="ic">↗</span></button>
+  <section id="fitSec"><h2>📊 체력 측정 <small id="fitRange"></small></h2><div class="card" id="fit"></div></section>
+  <section id="skillSec"><h2>🎯 종목 기술 <small id="skillRange"></small></h2><div class="card" id="skill"></div></section>
+  <section id="coachSec"><h2>💬 지도자 한마디</h2><div class="card coach"><div class="av" id="coachAv"></div><div><b id="coachName"></b><p id="coachMsg"></p></div></div></section>
+  <section id="tlSec"><h2>🎬 수업 기록 · 사진</h2><a class="pbtn main" id="albumBtn" target="_blank" rel="noopener" style="margin:0 0 10px">📸 우리 반 수업 사진 · 영상 보기</a><div class="card" id="tlCard"><div class="tl" id="timeline"></div></div></section>
+  <section id="taskSec"><h2>🏠 홈트 과제</h2><div class="card"><div id="tasks"></div><div class="prog"><u id="progBar"></u></div><p class="note" id="progTxt"></p></div></section>
+  <section id="newsSec"><h2>📣 안내</h2><div id="news"></div></section>
+  <section id="revSec"><h2>⭐ 팀리얼 응원하기</h2><div class="card"><p style="margin:0;color:var(--soft);font-size:14.5px">아이의 성장이 마음에 드셨다면 네이버 리뷰 한 줄이 큰 힘이 됩니다.</p><div id="reviews"></div></div></section>
+  <div class="modal" id="modal"><div class="in"><img id="cardImg" alt="성장 카드"><button class="pbtn main" id="doShare" type="button">공유하기</button><a class="pbtn" id="doSave" download="TEAMREAL_성장카드.png">이미지 저장</a><button class="pbtn" id="doClose" type="button">닫기</button><p>저장이 안 되면 이미지를 길게 눌러 저장하세요</p></div></div>
+  <footer><span id="updated"></span><br>가족에게만 보여 드리는 페이지입니다. 링크를 다른 분께 공유하지 말아 주세요.<br>문의 010-3237-8753 · TEAM REAL · REAL GROWTH, BEYOND SPORTS.</footer>
+</div>
+<script>
+var D={"id": "f4b9cc5b78416d0a", "sample": true, "name": "최서아", "grade": "초3", "sport": "bm", "className": "월 16시 배드민턴 BASE 1", "level": "BASE 1", "since": "2026년 10월", "coach": {"name": "", "msg": ""}, "attendance": {"done": 3, "total": 4}, "fit": [{"name": "사이드스텝 20초", "unit": "회", "low": false, "vals": [["2026-11", 11]]}, {"name": "10m 왕복", "unit": "초", "low": true, "vals": [["2026-11", 15.1]]}, {"name": "20m 셔틀런", "unit": "회", "low": false, "vals": [["2026-11", 12]]}, {"name": "제자리멀리뛰기", "unit": "cm", "low": false, "vals": [["2026-11", 118]]}, {"name": "플랭크", "unit": "초", "low": false, "vals": [["2026-11", 25]]}, {"name": "악력 오른손", "unit": "kg", "low": false, "vals": [["2026-11", 11.2]]}, {"name": "악력 왼손", "unit": "kg", "low": false, "vals": [["2026-11", 10.5]]}], "skill": [{"name": "하이클리어 연속", "unit": "회", "low": false, "vals": [["2026-11", 9]]}], "attitude": 5, "updated": "2026년 11월", "timeline": [], "tasks": [], "album": "", "site": "resilient-piroshki-b0579f.netlify.app", "reviews": [{"n": "네이버 플레이스 ①", "u": "https://naver.me/IFELGVYP"}, {"n": "네이버 플레이스 ②", "u": "https://naver.me/5v3Gf2cu"}], "news": [{"t": "2027 겨울 방학특강", "s": "1월 4일 시작 · 얼리버드 12/6까지", "href": "../winter.html?src=growth"}, {"t": "12월 월말 측정", "s": "12월 셋째 주 수업 시간에 진행합니다", "href": ""}]};
+(function(){
+var $=function(s){return document.querySelector(s);};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var SPORT={bb:'농구',vb:'배구',bm:'배드민턴'};
+var mon=function(m){var p=String(m).split('-');return p.length>1?Number(p[1])+'월':m;};
+if(D.sport!=='vb') document.body.classList.add(D.sport);
+document.querySelector('meta[name=theme-color]')||document.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="'+({bb:'#0b0d11',vb:'#1d5fd1',bm:'#15924f'}[D.sport])+'">');
+if(!D.sample) $('#sample').remove();
+document.title='TEAM REAL | '+D.name+' 성장 기록';
+$('#name').textContent=D.name+' 학생의 성장 기록';
+$('#sub').textContent=[SPORT[D.sport],D.className,D.since?D.since+'부터 함께':''].filter(Boolean).join(' · ');
+$('#pills').innerHTML=[D.grade,D.level,SPORT[D.sport]].filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('');
+$('#updated').textContent=D.updated?D.updated+' 기록 기준':'';
+var hide=function(id){var e=document.getElementById(id);if(e)e.remove();};
+
+/* 측정 막대 (최근 4개월) */
+function block(list,target,rangeEl){
+  if(!list.length){return 0;}
+  var ups=0, months=[];
+  $(target).innerHTML=list.map(function(m){
+    var r=m.vals.slice(-4); r.forEach(function(x){if(months.indexOf(x[0])<0)months.push(x[0]);});
+    var head='<div class="m"><div class="h"><b>'+esc(m.name)+'</b>';
+    if(r.length>1){var a=r[r.length-2][1], b=r[r.length-1][1], diff=Math.round((b-a)*100)/100, good=m.low?diff<0:diff>0; if(good)ups++;
+      head+='<em class="'+(diff===0?'same':(good?'up':'down'))+'">'+(diff===0?'유지':(good?'▲ ':'▼ ')+(diff>0?'+':'')+diff+(m.unit.charAt(0)==='/'?'개':m.unit))+'</em>';}
+    else head+='<em class="same">첫 기록</em>';
+    var max=Math.max.apply(null,r.map(function(x){return x[1];}))*1.1, min=m.low?Math.min.apply(null,r.map(function(x){return x[1];}))*0.8:0;
+    var w=function(v){return m.low?Math.max(8,100-((v-min)/(max-min||1))*80):v/max*100;};
+    return head+'</div><div class="bars">'+r.map(function(x,i){return '<div class="bar'+(i===r.length-1?' now':'')+'"><span>'+mon(x[0])+'</span><i><u style="width:'+w(x[1])+'%"></u></i><span>'+x[1]+m.unit+'</span></div>';}).join('')+'</div>'+(m.low?'<p class="note" style="margin-top:2px">짧을수록 좋은 기록이에요</p>':'')+'</div>';
+  }).join('');
+  months.sort(); $(rangeEl).textContent=months.length>1?mon(months[0])+' → '+mon(months[months.length-1]):mon(months[0]||'');
+  return ups;
+}
+var fu=block(D.fit,'#fit','#fitRange'), su=block(D.skill,'#skill','#skillRange');
+if(!D.fit.length) hide('fitSec'); if(!D.skill.length) hide('skillSec');
+
+/* KPI */
+var k=[];
+if(D.attendance&&D.attendance.total) k.push([Math.round(D.attendance.done/D.attendance.total*100)+'%','이번 달 출석 ('+D.attendance.done+'/'+D.attendance.total+'회)']);
+var cmp=function(l){return l.filter(function(m){return m.vals.length>1;}).length;};
+if(cmp(D.fit)) k.push([fu+'/'+cmp(D.fit),'체력 향상 항목']);
+if(cmp(D.skill)) k.push([su+'/'+cmp(D.skill),'기술 향상 항목']);
+if(D.attitude) k.push([D.attitude+'/5','이번 달 태도']);
+if(D.tasks.length) k.push(['<span id="kTask">0</span>/'+D.tasks.length,'홈트 과제']);
+$('#kpis').innerHTML=k.slice(0,4).map(function(x){return '<div class="kpi"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join('');
+
+/* 지도자 */
+if(D.coach&&D.coach.msg){$('#coachAv').textContent=(D.coach.name||'코').slice(0,1);$('#coachName').textContent=D.coach.name||'담당 지도자';$('#coachMsg').textContent=D.coach.msg;} else hide('coachSec');
+
+/* 수업 기록 */
+if(D.album){$('#albumBtn').href=D.album;} else hide('albumBtn');
+if(!D.timeline.length){hide('tlCard'); if(!D.album) hide('tlSec');}
+if(D.timeline.length) $('#timeline').innerHTML=D.timeline.map(function(e){return '<div class="ev"><div class="d">'+esc(e.d)+'</div><b>'+esc(e.t)+'</b><p>'+esc(e.p)+'</p>'+(e.v?'<a href="'+esc(e.v)+'" target="_blank" rel="noopener">▶ 수업 영상 보기</a>':'')+'</div>';}).join('');
+
+/* 과제 (체크는 이 휴대폰에만 저장) */
+if(D.tasks.length){
+  var KEY='tr-task-'+D.id+'-'+D.updated, saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  $('#tasks').innerHTML=D.tasks.map(function(t,i){return '<div class="task"><input type="checkbox" id="t'+i+'" data-i="'+i+'" '+(saved[i]?'checked':'')+'><label for="t'+i+'">'+esc(t[0])+'<small>'+esc(t[1])+'</small></label></div>';}).join('');
+  var prog=function(){var n=document.querySelectorAll('#tasks input:checked').length, all=D.tasks.length; $('#progBar').style.width=(n/all*100)+'%'; var kt=$('#kTask'); if(kt)kt.textContent=n;
+    $('#progTxt').textContent=n===all?'과제 완료! 다음 수업에서 확인할게요 👏':'체크는 이 휴대폰에만 저장돼요 · '+n+'/'+all+' 완료';};
+  $('#tasks').addEventListener('change',function(e){var i=e.target.dataset.i;if(i===undefined)return;saved[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(x){}prog();});
+  prog();
+} else hide('taskSec');
+
+/* 네이버 리뷰 */
+if(D.reviews&&D.reviews.length) $('#reviews').innerHTML=D.reviews.map(function(r){return '<a class="pbtn" href="'+esc(r.u)+'" target="_blank" rel="noopener">⭐ '+esc(r.n)+' 리뷰 남기기</a>';}).join(''); else hide('revSec');
+
+/* 성장 카드: 이름 가림 · 좋아진 기록만 · 1080×1350 이미지 */
+var TH={bb:{bg:'#0b0d11',acc:'#ffd23f',ink:'#f2f4f7',sub:'#9aa4b2',on:'#111',card:'#151922'},vb:{bg:'#f4f7fc',acc:'#1d5fd1',ink:'#0f1f3d',sub:'#6b7a96',on:'#fff',card:'#ffffff'},bm:{bg:'#f3faf5',acc:'#15924f',ink:'#0d2b1a',sub:'#678274',on:'#fff',card:'#ffffff'}}[D.sport];
+function wins(){var out=[];D.fit.concat(D.skill).forEach(function(m){var r=m.vals;if(r.length<2)return;var d=Math.round((r[r.length-1][1]-r[r.length-2][1])*100)/100;var g=m.low?d<0:d>0;if(g)out.push([m.name,(d>0?'+':'')+d+(m.unit.charAt(0)==='/'?'개':m.unit),Math.abs(d)/(Math.abs(r[r.length-2][1])||1)]);});return out.sort(function(a,b){return b[2]-a[2];}).slice(0,3);}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+async function makeCard(){
+  try{await document.fonts.ready;}catch(e){}
+  var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d'),F='Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  c.fillStyle=TH.bg;c.fillRect(0,0,W,H);
+  c.fillStyle=TH.acc;c.beginPath();c.arc(96,110,14,0,7);c.fill();
+  c.fillStyle=TH.ink;c.font='800 40px '+F;c.fillText('TEAM REAL',126,124);
+  c.fillStyle=TH.acc;c.font='800 30px '+F;c.fillText('REAL GROWTH',80,250);
+  var masked=D.name.charAt(0)+'○○';
+  c.fillStyle=TH.ink;c.font='900 92px '+F;c.fillText(masked+'의',80,360);c.fillText('이번 달 성장',80,470);
+  c.fillStyle=TH.sub;c.font='600 34px '+F;c.fillText([SPORT[D.sport],D.level,D.updated].filter(Boolean).join(' · '),80,535);
+  var w=wins(),y=610;
+  if(!w.length){var first=D.fit.concat(D.skill).length&&D.fit.concat(D.skill).every(function(m){return m.vals.length<2;});
+    w=[[first?'첫 측정 완료 🏁':'꾸준히 성장 중','',0]]; if(D.attendance&&D.attendance.total) w.push(['이번 달 출석',D.attendance.done+'/'+D.attendance.total+'회',0]);}
+  w.forEach(function(x){c.fillStyle=TH.card;rr(c,80,y,W-160,150,28);c.fill();c.fillStyle=TH.ink;c.font='800 46px '+F;c.fillText(x[0],130,y+92);
+    if(x[1]){c.fillStyle=TH.acc;c.font='900 54px '+F;c.textAlign='right';c.fillText((x[2]?'▲ ':'')+x[1],W-130,y+95);c.textAlign='left';} y+=176;});
+  c.fillStyle=TH.acc;rr(c,80,H-210,W-160,120,28);c.fill();
+  c.fillStyle=TH.on;c.font='800 36px '+F;c.fillText('덕소·와부 농구 · 배구 · 배드민턴',130,H-160);
+  c.font='600 30px '+F;c.fillText(D.site||'TEAM REAL',130,H-115);
+  return new Promise(function(res){cv.toBlob(function(b){res(b);},'image/png');});
+}
+var cardBlob=null;
+$('#shareBtn').addEventListener('click',async function(){
+  cardBlob=await makeCard(); var u=URL.createObjectURL(cardBlob);
+  $('#cardImg').src=u; $('#doSave').href=u; $('#modal').classList.add('on');
+  var f=new File([cardBlob],'TEAMREAL_성장카드.png',{type:'image/png'});
+  $('#doShare').style.display=(navigator.canShare&&navigator.canShare({files:[f]}))?'flex':'none';
+});
+$('#doShare').addEventListener('click',async function(){try{await navigator.share({files:[new File([cardBlob],'TEAMREAL_성장카드.png',{type:'image/png'})],text:'REAL GROWTH 🏅 '+(D.site||'')});}catch(e){}});
+$('#doClose').addEventListener('click',function(){$('#modal').classList.remove('on');});
+
+/* 안내 */
+if(D.news.length) $('#news').innerHTML=D.news.map(function(n){var inner='<div><b>'+esc(n.t)+'</b><span style="font-size:13.5px;color:var(--muted)">'+esc(n.s)+'</span></div>'+(n.href?'<span class="go">→</span>':'');
+  return n.href?'<a class="card news" href="'+esc(n.href)+'">'+inner+'</a>':'<div class="card news">'+inner+'</div>';}).join(''); else hide('newsSec');
+})();
+</script>
+</body>
+</html>

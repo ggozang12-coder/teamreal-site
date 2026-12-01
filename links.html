@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEAM REAL | 링크 모음</title>
+<meta name="description" content="팀리얼 — 남양주 덕소·와부 농구·배구·배드민턴. 체험 수업 · 겨울 방학특강 · 결석·보강 · 대관 문의">
+<meta property="og:title" content="TEAM REAL — 덕소 농구·배구·배드민턴">
+<meta property="og:description" content="체험 수업 · 겨울 방학특강 · 결석·보강 · 대관 문의를 한곳에서">
+<meta property="og:image" content="https://resilient-piroshki-b0579f.netlify.app/img/hero.jpg">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--
+  인스타 프로필 링크용 페이지 (리틀리 같은 링크 모음).
+  올리는 법: index.html · winter.html이 있는 폴더에 이 links.html을 같이 넣고 폴더째 Netlify에 올리기
+  인스타 프로필 링크: (사이트주소)/links.html
+  ✏️ 수정: 아래 스크립트 맨 위 LINKS에 카카오 채널·밴드·오픈채팅 주소를 넣으면 버튼이 생깁니다
+-->
+<style>
+:root{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on-accent:#111}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:480px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top,0px)) 20px 40px}
+.head{text-align:center;margin-bottom:24px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;font-size:20px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.head p{margin:10px 0 0;color:var(--soft);font-size:15px}
+.head small{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.sec{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800;margin:22px 0 8px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:700;margin-bottom:10px}
+.btn small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+.btn span.go{flex:none;color:var(--muted);font-size:18px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.main small,.btn.main span.go{color:#3a3410}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#111;color:var(--accent);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo"><i></i>TEAM REAL</div>
+    <p>남양주 덕소·와부 농구 · 배구 · 배드민턴<br>11년차 스포츠 교육기관</p>
+    <small>REAL GROWTH, BEYOND SPORTS.</small>
+  </div>
+
+  <!-- ✏️ 겨울특강 버튼: WINTER_END 지나면 자동으로 숨김 -->
+  <div data-winter>
+    <div class="sec">WINTER CAMP</div>
+    <a class="btn main" data-href="winter.html"><div>❄️ 2027 겨울 방학특강 신청<span class="badge" id="wbadge">얼리버드</span><small>1월 4일 시작 · 주 2회 90분 · 3종목</small></div><span class="go">→</span></a>
+  </div>
+
+  <div class="sec">신청</div>
+  <a class="btn" data-href="index.html#apply"><div>🏀 체험 수업 신청<small>1회 30,000원 · 정규 등록 시 차감</small></div><span class="go">→</span></a>
+  <a class="btn" data-href="index.html?t=dawn-bb#apply"><div>🌅 농구 새벽반 신청<small>화·목 06:30 · 중학생~성인</small></div><span class="go">→</span></a>
+  <a class="btn" href="consent.html"><div>📸 수업 사진·영상 공유 동의<small>재원생 · 1분</small></div><span class="go">→</span></a>
+  <a class="btn" href="growth.html"><div>🏅 우리 아이 성장 기록<small>재원생 · 아이 이름과 보호자 번호로 확인</small></div><span class="go">→</span></a>
+  <a class="btn" data-href="index.html#makeup"><div>📝 기존 회원 결석 · 보강 신청</div><span class="go">→</span></a>
+
+  <div class="sec">알아보기</div>
+  <a class="btn" data-href="index.html"><div>팀리얼 소개 · 시간표 · 수강료</div><span class="go">→</span></a>
+
+  <div class="sec">문의 · 오시는 길</div>
+  <a class="btn" href="tel:01032378753"><div>📞 전화 상담<small>010-3237-8753</small></div><span class="go">→</span></a>
+  <a class="btn" href="sms:01032378753?&amp;body=%5B%EB%8C%80%EA%B4%80%20%EB%AC%B8%EC%9D%98%5D%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%C2%B7%EC%8B%9C%EA%B0%84%3A%20"><div>🏟️ 체육관 대관 문의<small>문자로 희망 날짜·시간을 보내 주세요</small></div><span class="go">→</span></a>
+  <a class="btn hidden" data-link="kakao" target="_blank" rel="noopener"><div>💬 카카오톡 채널 상담</div><span class="go">→</span></a>
+  <a class="btn hidden" data-link="openchat" target="_blank" rel="noopener"><div>💬 문의 전용 오픈채팅</div><span class="go">→</span></a>
+  <a class="btn hidden" data-link="band" target="_blank" rel="noopener"><div>📣 팀리얼 밴드</div><span class="go">→</span></a>
+  <a class="btn hidden" data-link="blog" target="_blank" rel="noopener"><div>📝 네이버 블로그<small>수업 이야기 · 성장 기록</small></div><span class="go">→</span></a>
+  <a class="btn" href="https://naver.me/IFELGVYP" target="_blank" rel="noopener"><div>⭐ 네이버 플레이스 ①<small>리뷰 · 길찾기</small></div><span class="go">→</span></a>
+  <a class="btn" href="https://naver.me/5v3Gf2cu" target="_blank" rel="noopener"><div>⭐ 네이버 플레이스 ②<small>리뷰 · 길찾기</small></div><span class="go">→</span></a>
+  <a class="btn" href="https://naver.me/5oiNptja" target="_blank" rel="noopener"><div>📍 1체육관 지도<small>남양주시 와부읍 궁촌로64번길 11</small></div><span class="go">→</span></a>
+  <a class="btn" href="https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%20%EA%B6%81%EC%B4%8C%EB%A1%9C%2070" target="_blank" rel="noopener"><div>📍 2체육관 지도<small>남양주시 와부읍 궁촌로 70</small></div><span class="go">→</span></a>
+
+  <footer>© TEAM REAL · Real Recognize Real</footer>
+</div>
+<script>
+(function(){
+  /* ✏️ 수정: 주소를 넣으면 버튼이 생깁니다 (비워 두면 숨김) */
+  var LINKS={kakao:'', openchat:'', band:'', blog:''};  /* blog: 네이버 블로그 주소 */
+  var WINTER_END='2027-02-28', EB_END='2026-12-06';
+
+  function until(d){return new Date()<=new Date(d+'T23:59:59+09:00');}
+  var q=new URLSearchParams(location.search);
+  /* 유입 표시: 인스타 프로필 링크는 ?src=insta 로 걸면 신청서 '유입'에 남습니다 */
+  var src=q.get('src')||(document.referrer.indexOf('instagram')>-1?'instagram':'links');
+  document.querySelectorAll('[data-href]').forEach(function(a){
+    var h=a.getAttribute('data-href'), hash='', i=h.indexOf('#');
+    if(i>-1){hash=h.slice(i);h=h.slice(0,i);}
+    a.href=h+(h.indexOf('?')>-1?'&':'?')+'src='+encodeURIComponent(src)+hash;
+  });
+  document.querySelectorAll('[data-link]').forEach(function(a){
+    var u=LINKS[a.dataset.link]; if(u){a.href=u;a.classList.remove('hidden');}
+  });
+  if(!until(WINTER_END)) document.querySelectorAll('[data-winter]').forEach(function(e){e.remove();});
+  else{
+    var b=document.getElementById('wbadge'), end=new Date(EB_END+'T23:59:59+09:00'), now=new Date();
+    if(now<=end){var d=Math.floor((end-now)/86400000); b.textContent='얼리버드 '+(d<=0?'오늘 마감':'D-'+d);}
+    else b.textContent='정가 접수 중';
+  }
+})();
+</script>
+</body>
+</html>

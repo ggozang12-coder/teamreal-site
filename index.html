@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팀리얼 TEAM REAL | 덕소 농구·배구·배드민턴 스포츠 교육</title>
+<meta name="description" content="남양주 덕소·와부 11년차 스포츠 교육기관 팀리얼. 농구·배구·배드민턴 4단계 레벨 수업, 정기 체력·기술 측정, 매 수업 학부모 리포트, 전용 체육관과 차량 운행. 체험 수업 · 농구 새벽반 신청.">
+<meta property="og:title" content="팀리얼 TEAM REAL — 덕소 농구·배구·배드민턴">
+<meta property="og:description" content="REAL GROWTH, BEYOND SPORTS. 운동을 넘어, 진정한 성장으로. 체험 수업 신청하기">
+<meta property="og:image" content="https://resilient-piroshki-b0579f.netlify.app/img/hero.jpg">
+<meta property="og:url" content="https://resilient-piroshki-b0579f.netlify.app/">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--
+  ┌─ 이 파일 하나로 사이트가 전부 돌아갑니다 (디자인 · 체험 신청 · 결석·보강 신청 포함) ─┐
+  │ Netlify에는 이 index.html이 들어 있는 폴더를 통째로 올리면 됩니다.                   │
+  │ 사진을 쓰려면 같은 폴더에 img 폴더를 만들고 hero.jpg, coach.jpg 등을 넣으세요.        │
+  │ 고칠 곳은 "✏️ 수정" 표시를 찾으면 됩니다: 색 · 시간표 · 수강료 · 연락처 · 반 목록     │
+  └────────────────────────────────────────────────────────────────────────────────────┘
+-->
+<style>
+/* ✏️ 수정: 색 — accent 한 줄만 바꾸면 버튼·강조색이 전부 바뀝니다 */
+:root{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on-accent:#111}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,13,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:54px}
+.logo{font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.member{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero{position:relative;padding:56px 0 44px;overflow:hidden}
+.hero .photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,17,.3),var(--bg))}
+.hero .wrap{position:relative;z-index:1}
+.loc{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(21,25,34,.7)}
+h1{font-size:clamp(28px,7.4vw,42px);line-height:1.25;margin:18px 0 12px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--soft);margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+.fact{background:rgba(21,25,34,.85);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:18px}
+.fact span{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn:disabled{opacity:.6}
+.slogan{margin:22px 0 0;font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+section{padding:48px 0}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h2{font-size:clamp(22px,5.6vw,28px);margin:8px 0;line-height:1.3;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+h3{margin:0;font-size:17px}
+.why{display:grid;gap:10px}
+.it{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.it .n{font-weight:800;color:var(--accent);font-size:15px;padding-top:2px}
+.it p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.grid3{display:grid;gap:12px}
+.sport{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sport .ph{height:0;background:#1b2130 center/cover}
+.sport .ph[style]{height:130px}
+.sport .bd{padding:16px}
+.sport h3 small,.tt h3 small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.sport p{margin:6px 0 10px;color:var(--muted);font-size:14.5px}
+.sport ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.sport li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.levels{display:grid;gap:10px}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lv .h{display:flex;align-items:baseline;gap:8px}
+.lv .h b{font-size:17px}
+.lv .h span{font-size:12.5px;color:var(--accent);font-weight:700}
+.lv p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 2px;text-align:center;font-weight:700;font-size:13.5px}
+.flow small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.measure{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;background:#1f2533;border-radius:999px;padding:4px 10px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gallery figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#1b2130}
+.gallery .wide{grid-column:1/-1;aspect-ratio:16/9}
+.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block}
+.coach{display:grid;grid-template-columns:110px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;align-items:start}
+.coach .ph img{width:110px;height:140px;object-fit:cover;border-radius:12px;display:block}
+.role{color:var(--accent);font-size:13px;font-weight:700;margin:2px 0 8px}
+.coach ul{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}
+.tt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.tt.hl{border-color:var(--accent)}
+.tt table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.tt td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.tt td:first-child{width:44%;font-weight:700;font-variant-numeric:tabular-nums}
+.tt td span{color:var(--muted);font-size:13px;margin-left:4px}
+.price{display:grid;gap:10px;margin-top:16px}
+.pcard,.pcard2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
+.plist div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.plist b small{font-weight:500;color:var(--muted);font-size:12px;margin-left:3px}
+.pcard p{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.pcard2{font-size:14.5px;color:var(--soft)}
+.pcard2 b{color:var(--accent)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{counter-increment:s;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.step::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:grid;place-items:center}
+.step p{margin:0}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:8px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:800}
+.faq[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.formsec{background:#0f1218;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.field{margin-bottom:16px}
+.l{display:block;font-weight:700;font-size:14.5px;margin-bottom:8px}
+.l i{color:var(--accent);font-style:normal}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:4px 0 8px}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.privacy{font-size:13px;color:var(--muted);margin-bottom:16px}
+.privacy summary{cursor:pointer}
+.result{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 18px}
+.result.on{display:block}
+.check{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:0 auto 12px}
+.check svg{width:28px;height:28px;fill:none;stroke:var(--on-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.result p{color:var(--muted);margin:6px 0 0}
+.result .btns{justify-content:center;margin-top:16px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--soft);margin:0 0 18px}
+.note ul{margin:6px 0 0;padding-left:18px}
+.place{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.place b{display:block}
+.place span{font-size:14px;color:var(--muted)}
+.place a{flex:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.contact{display:grid;gap:8px;margin-top:14px}
+.contact a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.contact small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px}
+footer a{text-decoration:underline}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,13,17,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.bar .btn-primary{flex:1}
+.call{flex:none;width:54px;padding:0;border-color:var(--line);background:var(--card)}
+.call svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.winter{display:block;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:16px;margin-top:4px}
+.winter .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:3px 10px}
+.winter h3{margin:10px 0 4px;font-size:18px}
+.winter p{margin:0;color:var(--soft);font-size:14.5px}
+.winter .go{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;color:var(--accent)}
+.wlink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:underline}
+.bar .wbtn{flex:none;padding:0 14px;font-size:14px;border-color:var(--accent);color:var(--accent);background:transparent}
+body.mk .bar{display:none}
+body.mk{padding-bottom:0}
+@media(min-width:680px){.grid3{grid-template-columns:repeat(3,1fr)}.facts{grid-template-columns:repeat(4,1fr)}.levels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.bar .btn-primary{padding:0 10px;font-size:15px}.bar .wbtn{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap in">
+  <a class="logo" href="#home"><i></i>TEAM REAL</a>
+  <a class="member" id="topLink" href="#makeup">기존 회원 결석·보강 →</a>
+</div></div>
+
+<div id="main">
+
+<!-- 01 HERO -->
+<header class="hero">
+  <div class="photo" data-bg="img/hero.jpg"></div>
+  <div class="wrap">
+    <span class="loc">📍 남양주 덕소·와부 스포츠 교육기관</span>
+    <h1>운동을 배우는 시간을 넘어,<br><em>성장하는 경험</em>을 만듭니다.</h1>
+    <p class="lead">농구 · 배구 · 배드민턴<br>수준별 맞춤 교육부터 실전 역량까지, 유소년부터 성인까지.</p>
+    <div class="facts">
+      <!-- ✏️ 수정: 확인된 실적 숫자가 생기면 한 칸 추가 <div class="fact"><b>숫자</b><span>설명</span></div> -->
+      <div class="fact"><b>11년차</b><span>덕소에서 운영</span></div>
+      <div class="fact"><b>14년</b><span>지도 경력</span></div>
+      <div class="fact"><b>3종목 · 4단계</b><span>수준별 레벨 시스템</span></div>
+      <div class="fact"><b>체육관 2곳</b><span>+ 학부모 대기실</span></div>
+    </div>
+    <div class="btns">
+      <a href="#apply" class="btn btn-primary">체험 수업 신청하기</a>
+      <a href="#schedule" class="btn btn-ghost">시간표 · 수강료 보기</a>
+    </div>
+    <a href="winter.html?src=home" class="wlink" data-winter>❄️ 2027 겨울 방학특강 신청 중 →</a>
+    <a href="growth.html" class="wlink" style="display:flex;width:max-content;margin-top:8px;color:var(--soft)">🏅 재원생 · 우리 아이 성장 기록 →</a>
+    <p class="slogan">REAL GROWTH, BEYOND SPORTS.</p>
+  </div>
+</header>
+
+<!-- 01-1 WINTER (✏️ 수정: 겨울 방학특강 안내 — 스크립트 WINTER_END가 지나면 자동으로 숨김) -->
+<section style="padding-bottom:0" data-winter>
+  <div class="wrap">
+    <a class="winter" href="winter.html?src=home">
+      <span class="tag" id="wtag">얼리버드 12/6(일)까지</span>
+      <h3>2027 겨울 방학특강 · 1월 4일 시작</h3>
+      <p>농구 · 배구 · 배드민턴 · 주 2회 90분 · 차수당 8회<br>첫날과 마지막 날 측정으로 성장을 기록해 드립니다.</p>
+      <span class="go">특강 안내 · 신청하기 <span>→</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- 01-2 REAL GROWTH (✏️ 수정: 이번 홍보 메인 메시지) -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">REAL GROWTH</span>
+    <h2>운동을 넘어,<br>진정한 성장으로.</h2>
+    <p class="sub">팀리얼이 말하는 성장은 운동 실력만이 아닙니다. 몸과 기술, 마음과 태도가 함께 자랍니다.</p>
+    <div class="levels">
+      <div class="lv"><div class="h"><b>Physical</b><span>신체의 성장</span></div><p>어질리티 · 모빌리티 · 체력. 다치지 않는 몸, 오래 운동할 수 있는 몸을 만듭니다.</p></div>
+      <div class="lv"><div class="h"><b>Skill</b><span>기술의 성장</span></div><p>4단계 레벨과 정기 측정으로, 어제보다 나아진 기술을 숫자로 확인합니다.</p></div>
+      <div class="lv"><div class="h"><b>Mental</b><span>마음의 성장</span></div><p>실수해도 다시 하는 힘, 끝까지 해내는 경험. 자신감은 거기서 생깁니다.</p></div>
+      <div class="lv"><div class="h"><b>Personal</b><span>태도의 성장</span></div><p>인사, 약속, 팀을 배려하는 태도. 코트에서 배운 것이 일상으로 이어집니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 WHY -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">WHY TEAM REAL</span>
+    <h2>팀리얼이 다른 이유</h2>
+    <p class="sub">'잘 가르칩니다'보다, 어떻게 가르치고 어떻게 확인하는지를 보여드립니다.</p>
+    <div class="why">
+      <div class="it"><div class="n">01</div><div><h3>수준별 4단계 레벨</h3><p>같은 나이여도 실력은 다릅니다. 체험 수업에서 레벨을 확인하고 맞는 반에서 시작해요.</p></div></div>
+      <div class="it"><div class="n">02</div><div><h3>정기 체력 · 기술 측정</h3><p>정기 측정으로 체력과 종목 기술을 확인해 성장을 숫자로 보여드립니다.</p></div></div>
+      <div class="it"><div class="n">03</div><div><h3>매 수업 후 학부모 리포트</h3><p>오늘 무엇을 배웠고 우리 아이가 어땠는지, 수업 내용을 정리해 보호자님께 전달합니다.</p></div></div>
+      <div class="it"><div class="n">04</div><div><h3>전용 체육관 2곳 · 학부모 대기실</h3><p>수업 전용 체육관과 풀코트 체육관, 수업을 기다리는 동안 머물 수 있는 대기실이 있습니다.</p></div></div>
+      <div class="it"><div class="n">05</div><div><h3>덕소·와부 차량 운행</h3><p>주요 정류장을 도는 셔틀로 등·하원을 돕습니다. 탑승 장소는 상담 때 안내드려요.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SPORTS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">PROGRAMS</span>
+    <h2>세 종목, 하나의 교육 철학</h2>
+    <p class="sub">같은 레벨 체계와 수업 구성으로, 종목만 골라 시작하세요.</p>
+    <div class="grid3">
+      <div class="sport"><div class="ph" data-bg="img/basketball.jpg"></div><div class="bd">
+        <h3>🏀 농구 <small>초등 · 중등 · 성인</small></h3>
+        <p>스톱·피벗 풋워크부터 슈팅, 1:1, 팀 전술까지.</p>
+        <ul><li>초등 BASE 1·2</li><li>중등 ~ 성인반</li><li>주말반</li><li>새벽반 (중학생 ~ 성인)</li></ul>
+      </div></div>
+      <div class="sport"><div class="ph" data-bg="img/volleyball.jpg"></div><div class="bd">
+        <h3>🏐 배구 <small>초등 · 중등 · 고등</small></h3>
+        <p>리시브·토스·스파이크 어프로치, 포지션 플레이.</p>
+        <ul><li>입문 (초·중등)</li><li>중급 (중·고등)</li></ul>
+      </div></div>
+      <div class="sport"><div class="ph" data-bg="img/badminton.jpg"></div><div class="bd">
+        <h3>🏸 배드민턴 <small>초등 · 중등 · 가족</small></h3>
+        <p>6포인트 풋워크, 클리어·드롭·스매시, 복식 운영.</p>
+        <ul><li>초등 BASE</li><li>통합반</li><li>중등 게임레슨</li><li>부모님과 함께</li></ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 LEVELS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">LEVEL SYSTEM</span>
+    <h2>단계마다, 배우는 것이 분명합니다</h2>
+    <p class="sub">정기 측정 결과를 바탕으로 다음 단계로 올라갑니다.</p>
+    <div class="levels">
+      <div class="lv"><div class="h"><b>BASE</b><span>기초</span></div><p>운동 습관과 자신감. 기본 자세, 풋워크, 공 다루는 감각을 몸에 익힙니다.</p></div>
+      <div class="lv"><div class="h"><b>Performance B</b><span>기본 완성</span></div><p>기술을 반복해도 흔들리지 않게. 정확도와 체력의 기반을 만듭니다.</p></div>
+      <div class="lv"><div class="h"><b>Performance A</b><span>실전 적용</span></div><p>경기 상황에서 스스로 판단하고 쓰는 단계. 포지션과 전술을 이해합니다.</p></div>
+      <div class="lv"><div class="h"><b>Futures</b><span>선수급</span></div><p>대회와 진학을 목표로 하는 심화 과정입니다.</p></div>
+    </div>
+    <a href="#apply" class="btn btn-primary" style="margin-top:20px">체험 수업에서 레벨 확인하기</a>
+  </div>
+</section>
+
+<!-- 05 CLASS FLOW + MEASURE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">CLASS</span>
+    <h2>수업은 이렇게 흘러갑니다</h2>
+    <p class="sub">유소년 정규반 2시간 기준, 10분 단위로 설계해 매 시간 같은 흐름으로 진행합니다.</p>
+    <div class="flow">
+      <div>워밍업<small>준비</small></div>
+      <div>모빌리티<small>어질리티</small></div>
+      <div>풋워크<small>기본기</small></div>
+      <div>기술<small>종목 스킬</small></div>
+      <div>게임<small>실전</small></div>
+    </div>
+    <div class="measure">
+      <b>📊 정기 측정 · 체력과 기술</b>
+      <div class="tags"><span>악력</span><span>스쿼트</span><span>버피 테스트</span><span>셔틀런</span><span>종목별 기술 체크</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 GALLERY (img 폴더에 사진이 있으면 자동으로 보임) -->
+<section style="padding-top:0" id="gallery" class="hidden">
+  <div class="wrap">
+    <span class="eyebrow">IN CLASS</span>
+    <h2>실제 수업 모습</h2>
+    <p class="sub">팀리얼 체육관에서 아이들이 운동하는 모습입니다.</p>
+    <div class="gallery">
+      <figure class="wide" data-video="img/class.mp4"></figure>
+      <figure data-img="img/class-1.jpg"></figure>
+      <figure data-img="img/class-2.jpg"></figure>
+      <figure data-img="img/class-3.jpg"></figure>
+      <figure data-img="img/class-4.jpg"></figure>
+      <figure data-img="img/gym-1.jpg"></figure>
+      <figure data-img="img/lounge.jpg"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 07 COACH -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">COACH</span>
+    <h2>누구에게 배우는지 보여드립니다</h2>
+    <p class="sub">팀리얼 수업은 원장이 직접 설계하고 지도합니다.</p>
+    <div class="coach">
+      <div class="ph"><img src="img/coach.jpg" alt="한겨레 원장" onerror="var c=this.closest('.coach');c.style.gridTemplateColumns='1fr';this.parentNode.remove()"></div>
+      <div>
+        <h3>한겨레 원장</h3>
+        <div class="role">팀리얼 컴퍼니 대표</div>
+        <ul>
+          <li>지도 경력 14년 · 팀리얼 운영 11년차</li>
+          <li>생활스포츠지도사</li>
+          <li>농구 · 배구 · 배드민턴 수업 직접 지도</li>
+          <li>4단계 레벨 커리큘럼 · 정기 측정 설계</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 SCHEDULE + PRICE -->
+<section id="schedule" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">SCHEDULE</span>
+    <h2>시간표와 수강료</h2>
+    <p class="sub">유소년 정규반은 2시간, 새벽반은 90분입니다. 레벨과 정원에 따라 상담 후 반을 배정해요.</p>
+
+    <!-- ✏️ 수정: 시간표 — 한 줄(<tr>…</tr>)이 한 칸입니다. 줄을 복사해 시간·반 이름만 바꾸면 됩니다 -->
+    <div class="tt hl"><h3>🌅 농구 새벽반 <small>2체육관 · 11/24 가오픈</small></h3><table>
+      <tr><td>화·목 06:30–08:00</td><td>새벽반 <span>중학생 ~ 성인 · 90분</span></td></tr>
+    </table></div>
+
+    <div class="tt"><h3>평일 정규반 · BASE 1·2 <small>1체육관</small></h3><table>
+      <tr><td>16:00–18:00</td><td>초등 저학년</td></tr>
+      <tr><td>18:00–20:00</td><td>초등 고학년</td></tr>
+      <tr><td>20:00–22:00</td><td>중등 ~ 성인</td></tr>
+      <tr><td>종목 · 요일</td><td>농구 · 배드민턴 <span>요일은 상담 후 배정</span></td></tr>
+    </table></div>
+
+    <div class="tt"><h3>주말 🏀 농구</h3><table>
+      <tr><td>토 11:00</td><td>정규반</td></tr>
+      <tr><td>일 11:00</td><td>중등부</td></tr>
+      <tr><td>일 16:00</td><td>정규반</td></tr>
+    </table></div>
+
+    <div class="tt"><h3>주말 🏐 배구 <small>2체육관</small></h3><table>
+      <tr><td>토·일 14:00</td><td>입문 <span>초등 · 중등</span></td></tr>
+      <tr><td>토·일 16:00</td><td>중급 <span>중등 · 고등</span></td></tr>
+    </table></div>
+
+    <div class="tt"><h3>주말 🏸 배드민턴 <small>1체육관</small></h3><table>
+      <tr><td>토 18:00</td><td>통합반</td></tr>
+      <tr><td>일 11:00</td><td>입문 <span>초 · 중등 · 부모님 함께 가능</span></td></tr>
+      <tr><td>일 18:00</td><td>게임레슨 <span>중등</span></td></tr>
+    </table></div>
+
+    <!-- ✏️ 수정: 수강료 — 유소년 정규반만 적습니다. 새벽반·성인반 금액은 이 페이지에 넣지 않습니다 -->
+    <div class="price">
+      <div class="pcard">
+        <div class="lbl">유소년 정규반 · 주 1회 2시간 × 4회</div>
+        <div class="plist">
+          <div><span>🏀 농구</span><b>월 140,000원<small>부터</small></b></div>
+          <div><span>🏸 배드민턴</span><b>월 160,000원<small>부터</small></b></div>
+          <div><span>🏐 배구</span><b>월 170,000원<small>부터</small></b></div>
+        </div>
+        <p>매월 23~28일 등록 기간에 등록하면 적용되는 얼리버드가 기준입니다. 주 2회 수강도 가능해요. 새벽반 · 성인반 수강료는 상담 때 따로 안내드려요.</p>
+      </div>
+      <div class="pcard2">
+        <b>체험 수업 1회 · 30,000원</b><br>
+        정규 등록하면 체험비 30,000원을 첫 달 교육비에서 차감해 드려요. 신청하시면 코치가 연락드려 날짜를 잡고, 체험 후 레벨에 맞는 반을 안내합니다.
+      </div>
+    </div>
+    <a href="#apply" class="btn btn-primary" style="margin-top:20px">체험 수업 신청하기 · 1회 30,000원</a>
+  </div>
+</section>
+
+<!-- 09 HOW -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">HOW TO START</span>
+    <h2>시작은 3단계</h2>
+    <p class="sub">1분이면 신청 끝. 나머지는 저희가 연락드릴게요.</p>
+    <div class="steps">
+      <div class="step"><p>아래에서 <b>신청서</b> 작성</p></div>
+      <div class="step"><p>코치가 연락드려 <b>일정</b> 확정</p></div>
+      <div class="step"><p>체험 후 <b>레벨에 맞는 반</b> 등록 <span style="color:var(--muted);font-size:13px">(체험비 차감)</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>운동이 처음인데 따라갈 수 있을까요?</summary><p>네. BASE 단계는 기본 자세와 풋워크부터 시작합니다. 체험 수업에서 아이의 수준을 보고 맞는 반을 안내해 드려요.</p></details>
+    <details class="faq"><summary>체험 수업 비용이 있나요?</summary><p>체험 수업은 1회 30,000원입니다. 체험 후 정규반에 등록하시면 체험비 30,000원을 첫 달 교육비에서 빼 드려요.</p></details>
+    <details class="faq"><summary>차량 운행이 되나요?</summary><p>덕소·와부 주요 정류장을 도는 셔틀을 운행합니다. 반마다 시간이 달라서 탑승 장소는 상담 때 안내드려요.</p></details>
+    <details class="faq"><summary>보호자는 어디서 기다리나요?</summary><p>1체육관 수업은 1체육관 2층 대기실에서, 2체육관 수업은 바로 옆 3체육관 대기실에서 기다리실 수 있어요.</p></details>
+    <details class="faq"><summary>등록은 언제 하나요?</summary><p>매월 마지막 주 23~28일이 다음 달 등록 기간입니다. 이 기간에 등록하면 얼리버드가 적용돼요. 처음 등록하실 때는 체험 후 바로 등록할 수 있습니다.</p></details>
+    <details class="faq"><summary>결석하면 보강이 되나요?</summary><p>기존 회원은 <a href="#makeup" style="color:var(--accent);text-decoration:underline">결석·보강 신청</a>에서 신청해 주세요. 이벤트권으로 수강 중인 회원은 보강 대상이 아닙니다.</p></details>
+  </div>
+</section>
+
+<!-- 11 APPLY -->
+<section class="formsec" id="apply">
+  <div class="wrap">
+    <span class="eyebrow">APPLY</span>
+    <h2>체험 수업 · 새벽반 신청</h2>
+    <p class="sub">체험비 30,000원 · 정규 등록 시 차감. 접수 뒤 코치가 연락드려 가능한 일정과 정원을 확인해 드립니다.</p>
+    <p class="sub" data-winter style="margin-top:-12px">겨울 방학특강은 <a href="winter.html?src=home" style="color:var(--accent);text-decoration:underline">전용 신청서</a>에서 받습니다.</p>
+
+    <form id="trial" name="trial" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="trial">
+      <input type="hidden" name="결제선생" value=""><!-- 체험 수업이면 결제선생 청구서용 한 줄 자동 작성 -->
+      <input type="hidden" name="종목" id="t-sport-summary" value="">
+      <input type="hidden" name="유입" value="direct">
+      <p class="hidden"><label>bot <input name="bot-field"></label></p>
+
+      <div class="field">
+        <label class="l">신청 종류 <i>*</i></label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="신청종류" value="체험 수업" checked required><span>체험 수업</span></label>
+          <label class="chip"><input type="radio" name="신청종류" value="농구 새벽반"><span>농구 새벽반 (화·목 06:30)</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="l">대상 <i>*</i></label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="대상" value="유소년" required><span>유소년</span></label>
+          <label class="chip"><input type="radio" name="대상" value="성인"><span>성인</span></label>
+          <label class="chip"><input type="radio" name="대상" value="부모님과 함께"><span>부모님과 함께</span></label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="l" for="t-name">이름 <i>*</i></label><input id="t-name" type="text" name="이름" placeholder="수강생 이름" required autocomplete="name"></div>
+        <div class="field" id="gradeBox"><label class="l" for="t-grade">학년</label>
+          <select id="t-grade" name="학년">
+            <option value="">선택</option>
+            <option>초1~2</option><option>초3~4</option><option>초5~6</option><option>중학생</option><option>고등학생</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label class="l" for="t-tel">연락처 <i>*</i></label><input id="t-tel" type="tel" name="연락처" placeholder="010-0000-0000" inputmode="numeric" pattern="[0-9\-\s]{10,13}" required autocomplete="tel"></div>
+      <div class="field">
+        <label class="l">종목 <i>*</i> <small style="color:var(--muted);font-weight:500">(중복 선택 가능)</small></label>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" data-trial-sport="1" value="농구"><span>농구</span></label>
+          <label class="chip"><input type="checkbox" data-trial-sport="1" value="배구"><span>배구</span></label>
+          <label class="chip"><input type="checkbox" data-trial-sport="1" value="배드민턴"><span>배드민턴</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="l">운동 경험</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="경험" value="처음"><span>처음이에요</span></label>
+          <label class="chip"><input type="radio" name="경험" value="조금"><span>조금 해봤어요</span></label>
+          <label class="chip"><input type="radio" name="경험" value="꾸준히"><span>꾸준히 했어요</span></label>
+        </div>
+      </div>
+      <div class="field"><label class="l" for="t-src">어디서 보고 오셨나요?</label>
+        <select id="t-src" name="알게된경로">
+          <option value="">선택</option>
+          <option>인스타그램</option><option>네이버</option><option>당근</option><option>카카오톡</option><option>지인 소개</option><option>현수막·전단</option><option>지나가다</option><option>기타</option>
+        </select>
+      </div>
+      <div class="field"><label class="l" for="t-ref">소개해 준 친구 <small style="color:var(--muted);font-weight:500">(있으면)</small></label><input id="t-ref" type="text" name="추천인" placeholder="예) 김다은 (토 14시 배구)"></div>
+      <div class="field"><label class="l" for="t-when">희망 요일·시간</label><input id="t-when" type="text" name="희망시간" placeholder="예) 화·목 저녁 6시 이후"></div>
+      <div class="field"><label class="l" for="t-q">문의 사항</label><textarea id="t-q" name="문의" placeholder="궁금한 점이 있으면 적어 주세요"></textarea></div>
+      <label class="agree"><input type="checkbox" name="개인정보동의" value="동의" required><span>개인정보 수집·이용에 동의합니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+      <label class="agree"><input type="checkbox" name="촬영공유동의" value="동의"><span>수업 사진·영상 촬영과 <b>학부모 공유</b>에 동의합니다. <small style="color:var(--muted)">(선택)</small></span></label>
+      <label class="agree"><input type="checkbox" name="홍보활용동의" value="동의"><span>사진·영상을 팀리얼 <b>홍보</b>(인스타·블로그)에 써도 됩니다. <small style="color:var(--muted)">(선택)</small></span></label>
+      <label class="agree"><input type="checkbox" name="소식수신동의" value="동의"><span>특강·이벤트 소식을 문자로 받겠습니다. <small style="color:var(--muted)">(선택)</small></span></label>
+      <details class="privacy"><summary>개인정보 처리 안내</summary>
+        <p>수집 항목: 이름, 학년, 연락처, 문의 내용<br>이용 목적: 체험 수업 · 새벽반 일정 안내와 상담 연락 (선택 동의 시 특강·이벤트 소식 문자 안내)<br>보유 기간: 수집일로부터 1년 (등록하지 않으면 1년 후 파기)<br>문의: 팀리얼 컴퍼니 010-3237-8753</p>
+      </details>
+      <button class="btn btn-primary" style="width:100%" type="submit">신청하기</button>
+    </form>
+
+    <div class="result" id="result">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 class="rt">신청이 접수됐어요</h3>
+      <p class="rx">코치가 확인 후 연락드려 일정을 잡아 드릴게요.</p>
+      <div class="btns">
+        <a class="btn btn-primary hidden sms" href="#">문자로 바로 보내기</a>
+        <button class="btn btn-ghost again" type="button">처음으로</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 LOCATION -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">LOCATION</span>
+    <h2>오시는 길</h2>
+    <p class="sub">남양주시 와부읍 덕소, 체육관 두 곳과 학부모 대기실을 운영합니다.</p>
+    <div class="place"><div><b>1체육관 <small style="color:var(--muted);font-weight:600">수업 전용</small></b><span>남양주시 와부읍 궁촌로64번길 11</span></div><a href="https://naver.me/5oiNptja" target="_blank" rel="noopener">지도</a></div>
+    <div class="place"><div><b>2체육관 <small style="color:var(--muted);font-weight:600">풀코트</small></b><span>남양주시 와부읍 궁촌로 70</span></div><a href="https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%20%EA%B6%81%EC%B4%8C%EB%A1%9C%2070" target="_blank" rel="noopener">지도</a></div>
+    <div class="place"><div><b>학부모 대기실</b><span>1체육관 2층 · 3체육관(2체육관 바로 옆)</span></div></div>
+    <div class="contact">
+      <a href="tel:01032378753">전화 상담<small>010-3237-8753</small></a>
+      <a class="hidden" data-link="kakao" target="_blank" rel="noopener">카카오톡<small>채널 상담</small></a>
+      <a class="hidden" data-link="insta" target="_blank" rel="noopener">인스타그램<small>수업 영상</small></a>
+      <a class="hidden" data-link="blog" target="_blank" rel="noopener">네이버 블로그<small>수업 이야기</small></a>
+      <a class="hidden" data-link="place1" target="_blank" rel="noopener">네이버 플레이스 ①<small>리뷰 · 길찾기</small></a>
+      <a class="hidden" data-link="place2" target="_blank" rel="noopener">네이버 플레이스 ②<small>리뷰 · 길찾기</small></a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<!-- 기존 회원 결석·보강 신청 (주소 끝에 #makeup 또는 ?b=반&d=날짜 로 열림) -->
+<div id="mkview" class="hidden">
+<section class="formsec" style="border-top:0">
+  <div class="wrap">
+    <span class="eyebrow">MEMBERS</span>
+    <h2>결석 · 보강 신청</h2>
+    <p class="sub">기존 회원 전용입니다. 결석·보강 요청은 이메일로 접수되며, 보강 일정은 담당자 확인 후 확정됩니다.</p>
+    <!-- ✏️ 수정: 보강 규정 -->
+    <div class="note"><b>보강 안내</b>
+      <ul>
+        <li>보강은 이 신청서를 올려 주셔야 잡아 드릴 수 있어요.</li>
+        <li>보강은 다음 달로 이월되지 않습니다.</li>
+        <li>보강 수업은 차량 노선이 달라 차량 지원이 안 될 수 있어요. 탑승 장소는 따로 안내드립니다.</li>
+        <li>이벤트권으로 수강 중인 회원은 보강 대상이 아닙니다.</li>
+      </ul>
+    </div>
+
+    <!-- 항목 이름(name)은 기존 Netlify 보강 신청서와 같게 맞춰 두었습니다. 바꾸면 신청 기록의 칸이 달라집니다 -->
+    <form id="makeup" name="makeup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="makeup">
+      <input type="hidden" name="유입" value="direct">
+      <p class="hidden"><label>bot <input name="bot-field"></label></p>
+      <div class="field">
+        <label class="l">신청 내용 <i>*</i></label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="신청내용" value="보강 신청" checked required><span>보강 신청</span></label>
+          <label class="chip"><input type="radio" name="신청내용" value="결석 알림"><span>결석 알림만</span></label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="l" for="m-name">회원 이름 <i>*</i></label><input id="m-name" type="text" name="회원이름" required autocomplete="name"></div>
+        <div class="field"><label class="l" for="m-tel">연락처 <i>*</i></label><input id="m-tel" type="tel" name="연락처" placeholder="010-0000-0000" inputmode="numeric" pattern="[0-9\-\s]{10,13}" required autocomplete="tel"></div>
+      </div>
+      <div class="field">
+        <label class="l">종목 <i>*</i></label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="종목" value="농구" required><span>농구</span></label>
+          <label class="chip"><input type="radio" name="종목" value="배구"><span>배구</span></label>
+          <label class="chip"><input type="radio" name="종목" value="배드민턴"><span>배드민턴</span></label>
+        </div>
+      </div>
+      <div class="field"><label class="l" for="m-cls">기존 수업 <i>*</i></label><select id="m-cls" name="기존수업" required><option value="">선택</option></select></div>
+      <div class="field"><label class="l" for="m-date">결석일 <i>*</i></label><input id="m-date" type="text" name="결석일" placeholder="예) 11/24" required></div>
+      <div class="row2">
+        <div class="field"><label class="l" for="m-day">희망 보강일</label><input id="m-day" type="text" name="희망보강일" placeholder="예) 11/28 (토)"></div>
+        <div class="field"><label class="l" for="m-time">희망 보강 시간</label><input id="m-time" type="text" name="희망보강시간" placeholder="예) 11시 농구"></div>
+      </div>
+      <div class="field">
+        <label class="l">차량</label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="차량" value="필요 없음" checked><span>직접 올게요</span></label>
+          <label class="chip"><input type="radio" name="차량" value="탑승 희망"><span>차량 탑승 희망</span></label>
+        </div>
+      </div>
+      <div class="field" id="stopBox" style="display:none"><label class="l" for="m-stop">탑승 장소</label><input id="m-stop" type="text" name="탑승장소" placeholder="예) 아이파크상가"></div>
+      <div class="field"><label class="l" for="m-q">메모</label><textarea id="m-q" name="메모" placeholder="결석 사유 등 전달할 내용"></textarea></div>
+      <label class="agree"><input type="checkbox" name="규정확인" value="확인" required><span>위 보강 안내를 확인했습니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+      <label class="agree"><input type="checkbox" name="개인정보동의" value="동의" required><span>개인정보 수집·이용에 동의합니다. <i style="color:var(--accent);font-style:normal">*</i></span></label>
+      <details class="privacy"><summary>개인정보 처리 안내</summary>
+        <p>수집 항목: 회원 이름, 연락처, 수업·결석 정보, 탑승 장소, 메모<br>이용 목적: 결석 확인, 보강 일정·차량 안내 연락<br>보유 기간: 수집일로부터 1년<br>문의: 팀리얼 컴퍼니 010-3237-8753</p>
+      </details>
+      <button class="btn btn-primary" style="width:100%" type="submit">보내기</button>
+    </form>
+
+    <div class="result" id="mresult">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 class="rt">접수됐어요</h3>
+      <p class="rx">확인 후 보강 일정을 연락드릴게요.</p>
+      <div class="btns">
+        <a class="btn btn-primary hidden sms" href="#">문자로 바로 보내기</a>
+        <button class="btn btn-ghost again" type="button">다시 작성</button>
+      </div>
+    </div>
+    <p style="margin-top:20px;text-align:center"><a href="#home" style="color:var(--muted);text-decoration:underline">← 팀리얼 소개로 돌아가기</a></p>
+  </div>
+</section>
+</div>
+
+<footer>© TEAM REAL · REAL GROWTH, BEYOND SPORTS · Real Recognize Real<br><a href="growth.html">우리 아이 성장 기록</a> · <a href="#makeup">기존 회원 결석·보강 신청</a></footer>
+
+<div class="bar"><div class="in">
+  <a href="#apply" class="btn btn-primary">체험 수업 신청하기</a>
+  <a href="winter.html?src=home" class="btn wbtn" data-winter>겨울특강</a>
+  <a href="tel:01032378753" class="btn call" aria-label="전화 상담"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+</div></div>
+
+<script>
+(function(){
+  /* ✏️ 수정: 연락처 · 채널 주소 · 반 목록 — 여기만 바꾸면 됩니다 */
+  var PHONE='01032378753';
+  var LINKS={kakao:'', insta:'', blog:'', place1:'https://naver.me/IFELGVYP', place2:'https://naver.me/5v3Gf2cu'};  /* blog: 네이버 블로그 주소 넣으면 버튼 생김 */           /* 카카오 채널 · 인스타 주소를 넣으면 '오시는 길'에 버튼이 생깁니다 */
+  var DAWN='화·목 06:30 농구 새벽반';
+  /* 반 id : [종목, 이름] — 안내문 링크(?t=반id, ?b=반id&d=날짜)와 보강 신청의 반 목록에 쓰입니다 */
+  var CLASSES={
+    'dawn-bb':['농구',DAWN],
+    'mon-bm':['배드민턴','월 16시 배드민턴'],'mon-lvup':['농구','월 20시 농구 레벨업반'],
+    'tue-bb':['농구','화 18시 농구'],'wed-18':['농구','수 18시 농구'],'wed-20':['농구','수 20시 농구'],
+    'thu-elem':['농구','목 18시 농구'],'fri-18':['농구','금 18시 농구'],'fri-bb2':['농구','금 20시 농구 BASE2'],
+    'sat-bb-11':['농구','토 11시 농구'],'sun-bb-11':['농구','일 11시 농구 중등부'],'sun-bb-16':['농구','일 16시 농구'],
+    'wk-vb-1':['배구','토·일 14시 배구 입문'],'wk-vb-2':['배구','토·일 16시 배구 중급'],
+    'sat-bm':['배드민턴','토 18시 배드민턴'],'sun-bm-am':['배드민턴','일 11시 배드민턴'],'sun-bm-pm':['배드민턴','일 18시 배드민턴']
+  };
+  /* 겨울 방학특강 반 — 결석·보강 신청서 목록 아래쪽에 '겨울 방학특강' 묶음으로 나옵니다 (WINTER_END 지나면 빠짐) */
+  var WINTER_END='2027-02-28', EB_END='2026-12-06';
+  var WCLASSES={
+    'w-mw-0930-bb':['농구','[특강] 월수 09:30 농구 초등 저학년'],'w-mw-1100-bb':['농구','[특강] 월수 11:00 농구 초등 고학년'],
+    'w-mw-0930-vb':['배구','[특강] 월수 09:30 배구 초중등'],'w-mw-1100-vb':['배구','[특강] 월수 11:00 배구 중고등'],
+    'w-tt-0930-bm':['배드민턴','[특강] 화목 09:30 배드민턴 초등'],'w-tt-1100-bm':['배드민턴','[특강] 화목 11:00 배드민턴 중고등'],
+    'w-tt-0930-bb':['농구','[특강] 화목 09:30 농구 초등 고학년'],'w-tt-1100-bb':['농구','[특강] 화목 11:00 농구 중고등']
+  };
+  function until(d){return new Date()<=new Date(d+'T23:59:59+09:00');}
+  var winterOn=until(WINTER_END);
+
+  var q=new URLSearchParams(location.search);
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+
+  /* 겨울특강 홍보: 기간이 지나면 자동으로 숨기고, 얼리버드가 끝나면 배지 문구만 바꿈 */
+  if(!winterOn) $$('[data-winter]').forEach(function(el){el.remove();});
+  else if(!until(EB_END)){var wt=$('#wtag'); if(wt) wt.textContent='정가 접수 중 · 자리 확인 필요';}
+
+  /* 화면 전환: 소개 ↔ 결석·보강 */
+  function route(){
+    var mk=location.hash==='#makeup'||(q.get('b')&&location.hash!=='#home'&&location.hash!=='#apply'&&location.hash!=='#schedule');
+    document.body.classList.toggle('mk',!!mk);
+    $('#main').classList.toggle('hidden',!!mk);
+    $('#mkview').classList.toggle('hidden',!mk);
+    var t=$('#topLink'); t.textContent=mk?'← 팀리얼 소개':'기존 회원 결석·보강 →'; t.setAttribute('href',mk?'#home':'#makeup');
+    if(mk||location.hash==='#home') window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+
+  $$('[data-link]').forEach(function(a){
+    var u=LINKS[a.dataset.link]; if(u){a.href=u;a.classList.remove('hidden');} else {a.remove();}
+  });
+  var contact=$('.contact'), cn=contact.children.length; contact.style.gridTemplateColumns='repeat('+(cn>2?2:cn)+',1fr)'; if(cn>2&&cn%2) contact.children[0].style.gridColumn='1 / -1';
+
+  /* 사진: img 폴더에 파일이 있으면 보이고, 없으면 자리를 숨김 */
+  function tryImg(src,ok){var i=new Image();i.onload=function(){ok(src)};i.src=src;}
+  $$('[data-bg]').forEach(function(el){tryImg(el.dataset.bg,function(s){el.style.backgroundImage='url('+s+')'})});
+  var gal=$('#gallery');
+  $$('#gallery [data-img]').forEach(function(f){
+    f.classList.add('hidden');
+    tryImg(f.dataset.img,function(s){var im=new Image();im.src=s;im.alt='팀리얼 수업 사진';im.loading='lazy';f.appendChild(im);f.classList.remove('hidden');gal.classList.remove('hidden');});
+  });
+  $$('#gallery [data-video]').forEach(function(f){
+    f.classList.add('hidden');
+    var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='metadata';
+    v.onloadeddata=function(){f.appendChild(v);f.classList.remove('hidden');gal.classList.remove('hidden');};
+    v.src=f.dataset.video;
+  });
+
+  /* 신청서 보내기 (Netlify Forms) — 접수가 안 되면 문자로 보낼 수 있게 */
+  function summary(f,head){
+    var fd=new FormData(f),lines=[],seen={};
+    fd.forEach(function(v,k){ if(k==='form-name'||k==='bot-field'||!v)return; if(seen[k]){seen[k].v+=', '+v;return;} seen[k]={k:k,v:v};lines.push(seen[k]); });
+    return head+'\n'+lines.map(function(o){return o.k+': '+o.v}).join('\n');
+  }
+  function wire(form,box,head,okTitle,okText,check,after){
+    var btn=$('button[type=submit]',form), label=btn.textContent, sms=$('.sms',box);
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(check&&!check()) return;
+      btn.disabled=true;btn.textContent='보내는 중...';
+      sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(summary(form,head));
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+        .then(function(r){if(!r.ok)throw 0;$('.rt',box).textContent=okTitle;$('.rx',box).textContent=okText;sms.classList.add('hidden');})
+        .catch(function(){
+          $('.rt',box).textContent='문자로 한 번만 보내 주세요';
+          $('.rx',box).textContent='온라인 접수가 연결되지 않았어요. 아래 버튼을 누르면 작성 내용이 담긴 문자가 열립니다.';
+          sms.classList.remove('hidden');
+        })
+        .finally(function(){
+          form.classList.add('hidden');box.classList.add('on');
+          btn.disabled=false;btn.textContent=label;
+          box.scrollIntoView({behavior:'smooth',block:'center'});
+          form.reset(); if(after) after();
+        });
+    });
+    $('.again',box).addEventListener('click',function(){form.classList.remove('hidden');box.classList.remove('on');});
+  }
+
+  /* 체험 · 새벽반 신청 */
+  var form=$('#trial');
+  var src=q.get('src')||(q.get('t')?'friend':(document.referrer.indexOf('instagram')>-1?'instagram':'direct'));
+  function setSrc(){$('[name="유입"]',form).value=src;}
+  setSrc();
+  $$('input[name="대상"]',form).forEach(function(r){
+    r.addEventListener('change',function(){var adult=(r.value==='성인'&&r.checked); $('#gradeBox').style.visibility=adult?'hidden':'visible'; if(adult) $('#t-grade').value='';});
+  });
+  function pickDawn(){
+    $('input[name="신청종류"][value="농구 새벽반"]',form).checked=true;
+    $$('input[data-trial-sport="1"]',form).forEach(function(i){i.checked=(i.value==='농구');});
+    var w=$('[name="희망시간"]',form); if(!w.value) w.value=DAWN;
+  }
+  $$('input[name="신청종류"]',form).forEach(function(r){
+    r.addEventListener('change',function(){
+      var w=$('[name="희망시간"]',form);
+      if(r.checked&&r.value==='농구 새벽반') pickDawn();
+      else if(r.checked&&w.value===DAWN) w.value='';
+    });
+  });
+  if(q.get('t')){
+    var c=CLASSES[q.get('t')]||['',''];
+    $$('input[data-trial-sport="1"]',form).forEach(function(i){if(i.value===c[0])i.checked=true;});
+    if(c[1]) $('[name="희망시간"]',form).value=c[1];
+    if(q.get('t')==='dawn-bb') pickDawn();
+    setTimeout(function(){$('#apply').scrollIntoView()},200);
+  }
+  wire(form,$('#result'),'[팀리얼 신청]','신청이 접수됐어요','코치가 확인 후 연락드려 일정을 잡아 드릴게요.',
+    function(){
+      var sports=$$('input[data-trial-sport="1"]:checked',form);
+      if(!sports.length){alert('종목을 하나 이상 선택해 주세요.');return false;}
+      $('#t-sport-summary').value=sports.map(function(x){return x.value;}).join(' / ');
+    var kind=($('input[name="신청종류"]:checked',form)||{}).value||'';
+    $('[name="결제선생"]',form).value = kind==='체험 수업' ? [$('#t-name').value.trim(),$('#t-tel').value.trim(),'30,000원','팀리얼 체험 수업 ('+$('#t-sport-summary').value+')'].join(' · ') : '';
+      return true;
+    },
+    function(){ setSrc(); $('#gradeBox').style.visibility='visible'; });
+
+  /* 결석 · 보강 신청 */
+  var mform=$('#makeup'), sel=$('#m-cls');
+  function addOpts(list,parent){Object.keys(list).forEach(function(id){var o=document.createElement('option');o.value=list[id][1];o.textContent=list[id][1];o.dataset.id=id;parent.appendChild(o);});}
+  addOpts(CLASSES,sel);
+  if(winterOn){ var og=document.createElement('optgroup'); og.label='겨울 방학특강'; addOpts(WCLASSES,og); sel.appendChild(og); Object.keys(WCLASSES).forEach(function(k){CLASSES[k]=WCLASSES[k];}); }
+  function pickSport(s){ $$('input[name="종목"]',mform).forEach(function(i){i.checked=(i.value===s);}); }
+  sel.addEventListener('change',function(){ var o=sel.selectedOptions[0]; if(o&&o.dataset.id) pickSport(CLASSES[o.dataset.id][0]); });
+  $$('input[name="차량"]',mform).forEach(function(r){ r.addEventListener('change',function(){ $('#stopBox').style.display=(r.checked&&r.value==='탑승 희망')?'block':'none'; }); });
+  function fillMakeup(){
+    var b=q.get('b'), d=q.get('d');
+    $('[name="유입"]',mform).value=b?'notice':'direct';
+    $('#stopBox').style.display='none';
+    if(b&&CLASSES[b]){ sel.value=CLASSES[b][1]; pickSport(CLASSES[b][0]); }
+    if(d&&/^\d{4}$/.test(d)) $('#m-date').value=Number(d.slice(0,2))+'/'+Number(d.slice(2));
+  }
+  fillMakeup();
+  wire(mform,$('#mresult'),'[팀리얼 결석·보강]','접수됐어요','확인 후 보강 일정을 연락드릴게요.',null,fillMakeup);
+
+  route();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEAM REAL | 우리 아이 성장 기록</title>
+<meta name="description" content="팀리얼 재원생 학부모 전용 · 아이 이름과 보호자 번호로 REAL GROWTH 성장 기록을 확인하세요.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--
+  재원생 성장 기록 입구. 아이 이름 + 보호자 번호 → 같은 규칙(sha256 앞 16자리)으로 g/코드.html 을 엽니다.
+  아이 목록은 이 페이지에 없습니다. 페이지는 build_growth.py 가 g 폴더에 만듭니다.
+-->
+<style>
+:root{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on-accent:#111}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;height:44px;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.back{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(26px,7vw,32px);line-height:1.25;margin:8px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--soft);margin:0 0 22px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+label.l{display:block;font-weight:700;font-size:14.5px;margin:0 0 8px}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0f1218;border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px;margin-bottom:14px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.remember{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin:2px 0 16px}
+.remember input{width:18px;height:18px;accent-color:var(--accent)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;font-weight:800;font-size:16px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.6}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);margin-top:10px}
+.msg{margin:12px 0 0;font-size:14px;color:#ff9b7a;min-height:1.2em}
+.saved{display:none;margin-bottom:14px}
+.saved.on{display:block}
+.saved .btn{justify-content:space-between;padding:0 18px}
+ul{margin:18px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+li{margin:4px 0}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="logo" href="index.html"><i></i>TEAM REAL</a><a class="back" href="index.html">홈으로</a></div>
+  <span class="eyebrow">REAL GROWTH · 재원생 전용</span>
+  <h1>우리 아이<br>성장 기록 보기</h1>
+  <p class="lead">매달 측정한 체력·기술 기록과 지도자 한마디, 수업 기록, 홈트 과제를 확인하실 수 있어요.</p>
+
+  <div class="saved" id="saved"><a class="btn" id="savedBtn" href="#"><span id="savedName">저장된 기록 열기</span><span>→</span></a></div>
+
+  <form class="card" id="f" autocomplete="on">
+    <label class="l" for="n">아이 이름</label>
+    <input id="n" type="text" placeholder="예) 김가온" required autocomplete="off">
+    <label class="l" for="p">보호자 휴대폰 번호 <small style="color:var(--muted);font-weight:500">(등록하신 번호)</small></label>
+    <input id="p" type="tel" inputmode="numeric" placeholder="010-0000-0000" required autocomplete="tel">
+    <label class="remember"><input type="checkbox" id="r" checked> 이 휴대폰에서 다음에도 바로 열기</label>
+    <button class="btn" type="submit" id="go">성장 기록 보기</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+
+  <ul>
+    <li>형제가 있으면 아이마다 이름을 바꿔 넣어 주세요.</li>
+    <li>기록이 안 열리면 등록하신 번호가 맞는지 확인하시거나 문의해 주세요.</li>
+    <li>입력하신 이름·번호는 어디에도 보내지 않고, 이 휴대폰 안에서 주소를 찾는 데만 씁니다.</li>
+  </ul>
+  <footer>문의 010-3237-8753 · TEAM REAL · REAL GROWTH, BEYOND SPORTS.</footer>
+</div>
+<script>
+(function(){
+  var KEY='tr-growth-saved';
+  var $=function(s){return document.getElementById(s);};
+  function norm(s){return String(s||'').replace(/\s+/g,'');}
+  function digits(s){return String(s||'').replace(/[^0-9]/g,'');}
+  async function code(name,phone){
+    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(name)+'|'+digits(phone)));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('').slice(0,16);
+  }
+  /* 저장된 아이 바로 열기 (여러 명 저장 가능) */
+  var saved=[]; try{saved=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
+  if(saved.length){
+    var box=$('saved'); box.classList.add('on');
+    box.innerHTML=saved.map(function(s){return '<a class="btn" style="justify-content:space-between;padding:0 18px;margin-bottom:8px" href="'+s.u+'"><span>'+s.n.replace(/[<>&"]/g,'')+' 성장 기록</span><span>→</span></a>';}).join('')+'<button class="btn ghost" type="button" id="clear">저장 지우기</button>';
+    $('clear').onclick=function(){try{localStorage.removeItem(KEY);}catch(e){} box.classList.remove('on');};
+  }
+  $('f').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var n=norm($('n').value), p=digits($('p').value), msg=$('msg'), btn=$('go');
+    msg.textContent='';
+    if(!n){msg.textContent='아이 이름을 넣어 주세요.';return;}
+    if(p.length<10){msg.textContent='보호자 번호를 숫자 10~11자리로 넣어 주세요.';return;}
+    if(!(window.crypto&&crypto.subtle)){msg.textContent='이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.';return;}
+    btn.disabled=true; btn.textContent='찾는 중...';
+    var url='g/'+(await code(n,p))+'.html';
+    var ok=true;
+    if(location.protocol.indexOf('http')===0){
+      try{var r=await fetch(url,{method:'HEAD',cache:'no-store'}); ok=r.ok;}catch(x){ok=true;}
+    }
+    btn.disabled=false; btn.textContent='성장 기록 보기';
+    if(!ok){msg.textContent='기록을 찾지 못했어요. 이름과 등록하신 보호자 번호를 다시 확인해 주세요. (아직 이번 달 기록이 올라가지 않았을 수도 있어요)';return;}
+    if($('r').checked){
+      saved=saved.filter(function(s){return s.u!==url;}); saved.unshift({n:n,u:url}); saved=saved.slice(0,4);
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(x){}
+    }
+    location.href=url;
+  });
+})();
+</script>
+</body>
+</html>
