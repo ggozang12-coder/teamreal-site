@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEAM REAL | 우리 아이 성장 기록</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- 자동 생성 파일입니다(build_growth.py). 기록은 아이 이름 + 보호자 번호로만 풀리게 잠겨 있습니다. 직접 고치지 마세요. -->
+<style>
+:root{--bg:#0b0d11;--card:#151922;--card2:#1b2130;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--up:#4ade80;--num:"Barlow Condensed",Pretendard,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,13,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:54px}
+.logo{font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.pill{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero{padding:30px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.03em}
+h1 small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0;margin-left:6px}
+.meta{color:var(--muted);font-size:14px}
+.demo{margin-top:14px;border:1px dashed var(--accent);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--soft)}
+section{padding:26px 0 0}
+h2{font-size:20px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px}
+.kpi b{display:block;font-family:var(--num);font-weight:800;font-size:38px;line-height:1;color:var(--accent)}
+.kpi b i{font-family:Pretendard,sans-serif;font-style:normal;font-size:15px;font-weight:800;margin-left:2px}
+.kpi span{display:block;font-size:12.5px;color:var(--soft);margin-top:6px;line-height:1.35}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tabs button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#111}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.item .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.item .h b{font-size:16px}
+.item .h span{font-size:12.5px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 132px;gap:12px;align-items:center;margin-top:8px}
+.now{font-family:var(--num);font-weight:800;font-size:46px;line-height:1}
+.now i{font-family:Pretendard,sans-serif;font-style:normal;font-size:15px;font-weight:700;color:var(--soft);margin-left:3px}
+.chg{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px}
+.chg.up{background:rgba(74,222,128,.14);color:var(--up)}
+.chg.same{background:var(--card2);color:var(--muted)}
+.chg.dn{background:rgba(255,210,63,.12);color:var(--accent)}
+.months{display:grid;gap:2px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.months div{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.months div.cur{color:var(--ink);font-weight:700}
+.months b{font-variant-numeric:tabular-nums;font-weight:inherit}
+svg.sp{width:132px;height:56px;display:block}
+.grid6{display:grid;gap:6px}
+.mv{display:grid;grid-template-columns:1fr repeat(var(--n),34px);gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.mv.head{background:none;border:0;padding:0 12px;color:var(--muted);font-size:12px}
+.mv .d{width:34px;text-align:center}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #3a4252}
+.dot.on{background:var(--up);border-color:var(--up)}
+.dot.new{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,210,63,.18)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend .dot{width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.bars .b{margin-bottom:12px}
+.bars .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bars .t b{font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:999px;background:var(--card2);position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#3a4252}
+.bar i.cur{background:var(--accent)}
+.note{background:var(--card);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 14px;margin-bottom:8px}
+.note small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:2px}
+.two{display:grid;gap:8px}
+@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+.goal{background:var(--accent);color:#111;border-radius:16px;padding:16px}
+.goal small{font-size:12px;font-weight:800;letter-spacing:.1em}
+.goal p{margin:4px 0 0;font-weight:800;font-size:17px;line-height:1.4}
+.goal.home{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.goal.home small{color:var(--accent)}
+.vid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vid a{aspect-ratio:9/12;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:13.5px;color:var(--soft);position:relative;overflow:hidden}
+.vid a::before{content:"▶";position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--accent);color:#111;display:grid;place-items:center;font-size:16px}
+.vid b{color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:36px 20px 48px}
+footer a{text-decoration:underline}
+body.lock .wrap>section,body.lock .hero{display:none}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:28px 0;font-size:15.5px;color:var(--soft)}
+.gate b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.gate a{display:inline-block;margin-top:14px;background:var(--accent);color:#111;font-weight:800;border-radius:12px;padding:12px 18px}
+</style>
+</head>
+<body class="lock">
+<div class="top"><div class="wrap in"><a class="logo" href="/"><i></i>TEAM REAL</a><a class="pill" href="/growth">다른 아이 보기</a></div></div>
+<div class="wrap">
+  <div class="gate" id="gate" hidden><b>🔒 가족 전용 기록입니다</b>아이 이름과 등록하신 보호자 번호를 넣으면 열립니다.<br><a href="/growth">성장 기록 열기 →</a></div>
+  <header class="hero">
+    <span class="eyebrow">REAL GROWTH · 우리 아이 성장 기록</span>
+    <h1 id="name"></h1>
+    <div class="meta" id="meta"></div>
+    <div class="demo" id="demo" hidden>이 화면은 구성을 보여드리기 위한 <b>예시</b>입니다. 이름과 숫자는 실제 기록이 아닙니다.</div>
+  </header>
+
+  <section><h2 id="kTitle"></h2><p class="sub">지난달의 나와 비교합니다. 다른 아이와 순위를 매기지 않아요.</p><div class="kpis" id="kpis"></div></section>
+
+  <section><h2>달마다 이렇게 달라졌어요</h2><p class="sub">매달 셋째 주에 같은 방법으로 측정한 기록입니다.</p>
+    <div class="tabs" id="tabs"></div><div id="items"></div></section>
+
+  <section><h2>동작 체크</h2><p class="sub">숫자로 안 보이는 변화를 동작으로 확인합니다.</p>
+    <div class="grid6" id="moves"></div>
+    <div class="legend"><span><i class="dot new"></i>이번 달 새로 됨</span><span><i class="dot on"></i>된다</span><span><i class="dot"></i>연습 중</span></div></section>
+
+  <section id="fitSec"><h2>3개월마다 · 체력 5종</h2><p class="sub" id="fitSub"></p><div class="bars" id="fit"></div></section>
+
+  <section><h2>같은 동작, 지난달과 이번 달</h2><p class="sub">촬영에 동의하신 경우에만 올라갑니다.</p><div class="vid" id="vids"></div></section>
+
+  <section><h2>코치 한 줄</h2><div id="notes"></div></section>
+
+  <section><div class="two"><div class="goal"><small>다음 달 목표</small><p id="goal"></p></div><div class="goal home"><small>집에서 5분</small><p id="home"></p></div></div></section>
+</div>
+<footer>문의 031-577-8753 · TEAM REAL · REAL GROWTH, BEYOND SPORTS<br><a href="/">팀리얼 홈</a> · <a href="/#makeup">결석·보강 신청</a></footer>
+
+<script>
+var BOX={"iv": "/XJ1g0nDKNtUbp4Q", "ct": "ace0wF5rKWTeqJmh/lDIuxuyckXXeAz1odQEN/1C+R05J58ZvHfaKJoUT+Q+QlY7ND9rq9fdTTd7T2uYczXRf4RM69iK9d0vvvPpfYLmjeDco8KY/axg6tirGuUYKa6sijyC1os7f1FsAiFDxNx1zo/hFt/5kX+Esydd3R4UohhyZZzqgZJAlmG38GOrZ6XJFkLmoMKI6tQrrGAh03UdBxkg6a631YZrXHdllx7Zud4MSVT1p/lvLs2xQDj7xzQu58qlLdA6+Uv7sFNwzj35UFjwzyK9b2hucNkvEJCPqJZwVWhg74LgPet6pISn34NcMBrVdTJRUmaB6t8eUwAeyOyDV7jAKaNQmzkslYwCXf8+DXJ0lE1KfULiMs3AcfevQ09OSf2XujZnkA3gyWn7+sU4VOmWwwvD45AuN5xi9nExHlzpDvYeYfGAkM3wLFpFQ7Z/8KAArIAmy2ocOBK+ZUStDYHfXvbT9eNuxBNKWGBFmUDBHjIPCU7oQOD1QnirLK0WbadHgWF0aPA9qnyW9Wsw4Okg9nyXAOOO18U5qxyVXcfEkuO5e3qdWNZBVpjDOoix2+xnN3UHqWjKTN5W62F6pfaPoxSRYjnYLjktqkLi4wnp1pQP1GQefq4="};
+function render(DATA){
+  function $(s){return document.querySelector(s);}
+  function E(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmt(x){return (Math.round(x*100)/100).toString();}
+  function last2(v){var a=[];for(var i=v.length-1;i>=0&&a.length<2;i--){if(v[i]!=null)a.push(v[i]);}return a;}
+  function diff(it){var p=last2(it.v); if(p.length<2) return null; var d=p[0]-p[1]; return {d:d,good:it.better==='low'?d<0:d>0,same:d===0};}
+  function chip(it){var x=diff(it); if(!x) return '<span class="chg same">첫 기록</span>'; if(x.same) return '<span class="chg same">지난달과 같음</span>';
+    var s=(x.d>0?'+':'−')+fmt(Math.abs(x.d))+it.u; return '<span class="chg '+(x.good?'up':'dn')+'">'+E(s)+(x.good?' 좋아짐':' 다음 달 과제')+'</span>';}
+  function spark(it){
+    var v=it.v, w=132,h=56,p=8, xs=v.map(function(_,i){return p+(w-2*p)*(v.length>1?i/(v.length-1):.5);});
+    var nums=v.filter(function(x){return x!=null;}), mn=Math.min.apply(null,nums), mx=Math.max.apply(null,nums); if(mn===mx){mn-=1;mx+=1;}
+    function y(x){var t=(x-mn)/(mx-mn); if(it.better==='low') t=1-t; return h-p-(h-2*p)*t;}
+    var pts=[]; v.forEach(function(x,i){if(x!=null)pts.push([xs[i],y(x)]);});
+    var d=pts.map(function(q,i){return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);}).join(' ');
+    var dots=pts.map(function(q,i){var cur=i===pts.length-1;return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(cur?5:3.5)+'" fill="'+(cur?'#ffd23f':'#151922')+'" stroke="'+(cur?'#ffd23f':'#6b7689')+'" stroke-width="2"/>';}).join('');
+    return '<svg class="sp" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+E(it.n)+' 월별 변화"><path d="'+d+'" fill="none" stroke="#6b7689" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'+dots+'</svg>';
+  }
+  var M=DATA.months, cur=M[M.length-1];
+  $('#name').innerHTML=E(DATA.name)+'<small>'+E(DATA.cls)+'</small>';
+  $('#meta').textContent=M[0]+'부터 '+M.length+'번 측정 · 최근 갱신 '+DATA.updated;
+  if(DATA.demo) $('#demo').hidden=false;
+  $('#kTitle').textContent=cur+' 한눈에';
+
+  /* 한눈에: 좋아진 항목 수 · 새로 된 동작 수 · 가장 많이 는 것 */
+  var better=DATA.items.filter(function(it){var x=diff(it);return x&&x.good;}).length;
+  var newMv=DATA.moves.filter(function(m){var n=m.s.length;return m.s[n-1]===1&&(n<2||m.s[n-2]===0);});
+  var best=null; DATA.items.forEach(function(it){var p=last2(it.v),x=diff(it); if(!x||!x.good||!p[1])return; var r=Math.abs(x.d)/Math.abs(p[1]); if(!best||r>best.r)best={r:r,it:it,x:x};});
+  $('#kpis').innerHTML= M.length<2
+    ? '<div class="kpi"><b>'+DATA.items.length+'<i>개</i></b><span>이번에 측정한 항목</span></div><div class="kpi"><b>첫 기록</b><span>'+E(cur)+' 측정</span></div><div class="kpi"><b>–</b><span>다음 달부터 비교돼요</span></div>'
+    : '<div class="kpi"><b>'+better+'<i>/'+DATA.items.length+'</i></b><span>지난달보다 좋아진 기록</span></div>'+
+    '<div class="kpi"><b>'+newMv.length+'<i>개</i></b><span>새로 된 동작</span></div>'+
+    (best?'<div class="kpi"><b>'+(best.x.d>0?'+':'−')+E(fmt(Math.abs(best.x.d)))+'<i>'+E(best.it.u)+'</i></b><span>가장 많이 는 것<br>'+E(best.it.n)+'</span></div>':'<div class="kpi"><b>–</b><span>다음 달부터 비교돼요</span></div>');
+
+  /* 월별 기록 */
+  var gsel='전체', groups=['전체'].concat(DATA.items.map(function(i){return i.g;}).filter(function(g,i,a){return a.indexOf(g)===i;}));
+  function draw(){
+    $('#tabs').innerHTML=groups.map(function(g){return '<button type="button" aria-pressed="'+(g===gsel)+'" data-g="'+E(g)+'">'+E(g)+'</button>';}).join('');
+    $('#items').innerHTML=DATA.items.filter(function(it){return gsel==='전체'||it.g===gsel;}).map(function(it){
+      var p=last2(it.v);
+      return '<div class="item"><div class="h"><b>'+E(it.n)+'</b><span>'+E(it.g)+(it.note?' · '+E(it.note):'')+'</span></div>'
+        +'<div class="row"><div><div class="now">'+E(fmt(p[0]))+'<i>'+E(it.u)+'</i></div>'+chip(it)+'</div>'+spark(it)+'</div>'
+        +'<div class="months">'+M.map(function(m,i){return '<div'+(i===M.length-1?' class="cur"':'')+'><span>'+E(m)+'</span><b>'+(it.v[i]==null?'측정 안 함':E(fmt(it.v[i]))+E(it.u))+'</b></div>';}).join('')+'</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.addEventListener('click',function(){gsel=b.dataset.g;draw();});});
+  }
+  draw();
+
+  /* 동작 체크 */
+  if(!DATA.moves.length) $('#moves').closest('section').remove(); else {
+  $('#moves').style.setProperty('--n',M.length);
+  $('#moves').innerHTML='<div class="mv head" style="--n:'+M.length+'"><span></span>'+M.map(function(m){return '<span class="d">'+E(m)+'</span>';}).join('')+'</div>'
+    +DATA.moves.map(function(m){return '<div class="mv" style="--n:'+M.length+'"><span>'+E(m.n)+'</span>'+m.s.map(function(s,i){var nw=s===1&&i===m.s.length-1&&(i===0||m.s[i-1]===0);return '<span class="d"><i class="dot'+(nw?' new':s?' on':'')+'"></i></span>';}).join('')+'</div>';}).join('');
+
+  }
+  /* 분기 체력 */
+  if(DATA.fit&&DATA.fit.rows.length){
+    $('#fitSub').textContent=DATA.fit.when;
+    $('#fit').innerHTML=DATA.fit.rows.map(function(r){
+      var mx=Math.max(r.prev,r.now)*1.15, d=r.now-r.prev, good=r.better==='low'?d<0:d>0;
+      return '<div class="b"><div class="t"><span>'+E(r.n)+'</span><b>'+E(fmt(r.prev))+' → '+E(fmt(r.now))+E(r.u)+(d===0?' · 유지':good?' ▲':'')+'</b></div>'
+        +'<div class="bar" title="'+E(DATA.fit.prevLabel)+'"><i style="width:'+(r.prev/mx*100).toFixed(0)+'%"></i></div><div style="height:4px"></div>'
+        +'<div class="bar" title="'+E(DATA.fit.nowLabel)+'"><i class="cur" style="width:'+(r.now/mx*100).toFixed(0)+'%"></i></div></div>';
+    }).join('')+'<div class="legend"><span><i class="dot" style="background:#3a4252"></i>'+E(DATA.fit.prevLabel)+'</span><span><i class="dot new" style="box-shadow:none"></i>'+E(DATA.fit.nowLabel)+'</span></div>';
+  } else $('#fitSec').remove();
+
+  if((DATA.videos||[]).length) $('#vids').innerHTML=DATA.videos.map(function(v){return '<a'+(v.u?' href="'+E(v.u)+'" target="_blank" rel="noopener"':'')+'><b>'+E(v.t)+'</b>'+E(v.d)+(v.u?'':' · 영상 자리')+'</a>';}).join(''); else $('#vids').closest('section').remove();
+  if((DATA.notes||[]).length) $('#notes').innerHTML=DATA.notes.map(function(n){return '<div class="note"><small>'+E(n.m)+'</small>'+E(n.t)+'</div>';}).join(''); else $('#notes').closest('section').remove();
+  if(DATA.goal||DATA.home){$('#goal').textContent=DATA.goal; $('#home').textContent=DATA.home;} else $('#goal').closest('section').remove();
+}
+(async function(){
+  var gate=function(){document.getElementById('gate').hidden=false;};
+  try{
+    var m=location.hash.match(/k=([A-Za-z0-9_-]+)/); if(!m||!(window.crypto&&crypto.subtle)) return gate();
+    var b=function(s){s=s.replace(/-/g,'+').replace(/_/g,'/');var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;};
+    var key=await crypto.subtle.importKey('raw',b(m[1]),'AES-GCM',false,['decrypt']);
+    var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(BOX.iv)},key,b(BOX.ct));
+    var D=JSON.parse(new TextDecoder().decode(pt));
+    document.title='TEAM REAL | '+D.name+' 성장 기록';
+    document.body.classList.remove('lock'); render(D);
+  }catch(e){gate();}
+})();
+</script>
+</body>
+</html>
