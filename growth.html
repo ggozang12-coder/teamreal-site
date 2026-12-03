@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0d11">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <!--
-  재원생 성장 기록 입구. 아이 이름 + 보호자 번호 → 같은 규칙(sha256 앞 16자리)으로 g/코드.html 을 엽니다.
-  아이 목록은 이 페이지에 없습니다. 페이지는 build_growth.py 가 g 폴더에 만듭니다.
+  재원생 성장 기록 입구. 아이 이름 + 보호자 번호 → 같은 규칙으로 g/코드.html 을 엽니다(기록은 이름+번호로만 풀리게 잠겨 있음).
+  아이 목록은 이 페이지에 없습니다. 페이지는 build_growth.py 가 g 폴더에 만듭니다(파일 안에 이름·기록이 그대로 남지 않습니다).
 -->
 <style>
 :root{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on-accent:#111}
@@ -78,6 +78,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
     var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(name)+'|'+digits(phone)));
     return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('').slice(0,16);
   }
+  /* 잠긴 기록: 이름|번호에서 주소(c)와 열쇠(k)를 만듭니다. 열쇠는 주소의 # 뒤에만 실려 서버로 보내지지 않습니다 */
+  async function code2(name,phone){
+    var enc=new TextEncoder(), km=await crypto.subtle.importKey('raw',enc.encode(norm(name)+'|'+digits(phone)),'PBKDF2',false,['deriveBits']);
+    var d=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('teamreal-growth-v2'),iterations:600000,hash:'SHA-256'},km,384));
+    var c=Array.from(d.slice(0,8)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+    var k=btoa(String.fromCharCode.apply(null,d.slice(16,48))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return {c:c,k:k};
+  }
   /* 저장된 아이 바로 열기 (여러 명 저장 가능) */
   var saved=[]; try{saved=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
   if(saved.length){
@@ -93,11 +101,13 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
     if(p.length<10){msg.textContent='보호자 번호를 숫자 10~11자리로 넣어 주세요.';return;}
     if(!(window.crypto&&crypto.subtle)){msg.textContent='이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요.';return;}
     btn.disabled=true; btn.textContent='찾는 중...';
-    var url='g/'+(await code(n,p))+'.html';
-    var ok=true;
+    /* 잠긴 기록(새 방식)을 먼저 찾고, 없으면 예전 방식 주소를 찾습니다 */
+    var c2=await code2(n,p), url='g/'+c2.c+'.html', ok=true, head=async function(u){try{var r=await fetch(u,{method:'HEAD',cache:'no-store'});return r.ok;}catch(x){return true;}};
     if(location.protocol.indexOf('http')===0){
-      try{var r=await fetch(url,{method:'HEAD',cache:'no-store'}); ok=r.ok;}catch(x){ok=true;}
-    }
+      ok=await head(url);
+      if(ok) url+='#k='+c2.k;
+      else { url='g/'+(await code(n,p))+'.html'; ok=await head(url); }
+    } else url+='#k='+c2.k;
     btn.disabled=false; btn.textContent='성장 기록 보기';
     if(!ok){msg.textContent='기록을 찾지 못했어요. 이름과 등록하신 보호자 번호를 다시 확인해 주세요. (아직 이번 달 기록이 올라가지 않았을 수도 있어요)';return;}
     if($('r').checked){
