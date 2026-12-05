@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEAM REAL | 수업 소식</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- 팀리얼 수업 소식 (반 하나당 한 파일: c/반id.html). 아래 스크립트의 DATA 만 바꾸면 화면이 전부 바뀝니다.
+     수업이 끝나면 lessons 맨 앞에 한 덩어리를 추가합니다. 영상은 yt 에 유튜브 영상 ID 를 넣습니다. -->
+<style>
+:root{--bg:#0b0d11;--card:#151922;--card2:#1b2130;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on:#111;--num:"Barlow Condensed",Pretendard,sans-serif}
+body.vb{--bg:#f5f8fc;--card:#fff;--card2:#eaf1fb;--line:#d9e3f0;--ink:#0f1b2d;--soft:#33445c;--muted:#64748b;--accent:#1d6fe0;--on:#fff}
+body.bm{--bg:#f3faf6;--card:#fff;--card2:#e3f4ea;--line:#cfe6d8;--ink:#0d2318;--soft:#2f4a3c;--muted:#5d7568;--accent:#128a4d;--on:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:54px}
+.logo{font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.pill{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero{padding:28px 0 4px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(28px,7.6vw,42px);line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.03em}
+.meta{color:var(--muted);font-size:14px}
+.demo{margin-top:14px;border:1px dashed var(--accent);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--soft)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;min-width:64px;min-height:64px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;text-align:center;cursor:pointer}
+.day b{display:block;font-family:var(--num);font-size:26px;line-height:1;font-weight:800}
+.day span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.day[aria-pressed="true"] span{color:inherit;opacity:.8}
+section{padding:26px 0 0}
+h2{font-size:20px;margin:0 0 4px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.theme{background:var(--accent);color:var(--on);border-radius:18px;padding:18px}
+.theme small{font-size:12px;font-weight:800;letter-spacing:.12em}
+.theme p{margin:4px 0 0;font-size:clamp(24px,6.4vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.theme span{display:block;margin-top:8px;font-size:14px;font-weight:600;opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px}
+.kpi b{display:block;font-family:var(--num);font-weight:800;font-size:38px;line-height:1;color:var(--accent)}
+.kpi b i{font-family:Pretendard,sans-serif;font-style:normal;font-size:15px;font-weight:800;margin-left:2px}
+.kpi span{display:block;font-size:12.5px;color:var(--soft);margin-top:6px;line-height:1.35}
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#cfd6e0;font-size:14px;padding:20px}
+.player .empty b{display:block;font-size:17px;color:#fff;margin-bottom:4px}
+.nowplay{font-size:13.5px;color:var(--muted);margin-top:8px;min-height:20px}
+.nowplay b{color:var(--ink)}
+.strip{display:flex;gap:3px;height:12px;margin:14px 0 6px}
+.strip i{flex:1;border-radius:3px;background:var(--card2)}
+.strip i.on{outline:2px solid var(--ink);outline-offset:1px}
+.t-warm{background:#7c8aa0!important}.t-skill{background:var(--accent)!important}.t-apply{background:#f59e0b!important}.t-game{background:#ef5350!important}.t-end{background:#4ade80!important}
+body.vb .t-apply{background:#0ea5a4!important}body.bm .t-apply{background:#d97706!important}
+body:not(.vb):not(.bm) .t-apply{background:#ff8a3d!important}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.blk{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:6px;min-height:60px}
+button.blk{cursor:pointer}
+.blk .tm{font-family:var(--num);font-weight:800;font-size:24px;line-height:1;border-left:4px solid var(--line);padding-left:8px}
+.blk .tm small{display:block;font-family:Pretendard,sans-serif;font-size:11px;color:var(--muted);font-weight:600;margin-top:3px}
+.blk b{display:block;font-size:15.5px;line-height:1.35}
+.blk p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.blk .go{width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-content:center;font-size:13px}
+.blk.cur{border-color:var(--accent)}
+.blk.cur .go{background:var(--accent);color:var(--on)}
+.note{background:var(--card);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 14px;margin-bottom:8px}
+.note small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:2px}
+.two{display:grid;gap:8px}
+@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box small{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.box p{margin:4px 0 0;font-weight:700;font-size:16px;line-height:1.45}
+.box span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.cta{display:grid;gap:8px;margin-top:8px}
+@media(min-width:600px){.cta{grid-template-columns:1fr 1fr}}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:800;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on)}
+footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap in"><a class="logo" href="/"><i></i>TEAM REAL</a><span class="pill">수업 소식</span></div></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">REAL GROWTH · CLASS REPORT</div>
+    <h1 id="cls"></h1>
+    <div class="meta" id="meta"></div>
+    <div class="demo" id="demo" hidden>예시 화면입니다. 날짜·내용·시간은 실제 수업이 아니라 모양을 보여 드리기 위한 것입니다.</div>
+    <div class="days" id="days" role="group" aria-label="수업 날짜"></div>
+  </div>
+
+  <section>
+    <div class="theme"><small>오늘의 주제</small><p id="title"></p><span id="focus"></span></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="vsec">
+    <h2>수업 영상</h2>
+    <p class="sub">아래 수업 구성에서 장면을 누르면 그 부분부터 나옵니다.</p>
+    <div class="player" id="player"></div>
+    <div class="nowplay" id="nowplay"></div>
+  </section>
+
+  <section>
+    <h2>오늘 수업은 이렇게 했어요</h2>
+    <p class="sub" id="bsub"></p>
+    <div class="strip" id="strip"></div>
+    <div class="legend" id="legend"></div>
+    <div id="blocks"></div>
+  </section>
+
+  <section id="csec"><h2>코치 한 줄</h2><p class="sub">오늘 반 전체를 보고 적었습니다. 아이별 기록은 성장 기록에서 보실 수 있어요.</p><div id="coach"></div></section>
+
+  <section>
+    <h2>다음 수업 · 집에서</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="two">
+      <div class="box"><small>다음 수업</small><p id="next"></p><span id="bring"></span></div>
+      <div class="box"><small>집에서 5분</small><p id="home"></p></div>
+    </div>
+  </section>
+
+  <section id="psec" hidden><h2>오늘 사진</h2><p class="sub">&nbsp;</p><div class="photos" id="photos"></div></section>
+
+  <section>
+    <div class="cta">
+      <a class="btn pri" href="/growth">우리 아이 성장 기록 보기</a>
+      <button class="btn" id="share" type="button">이 수업 소식 가족에게 보내기</button>
+    </div>
+  </section>
+
+  <footer>이 페이지와 영상은 우리 반 학부모님께만 드리는 주소입니다. 다른 아이들도 함께 나오니 가족 외에는 공유하지 말아 주세요.<br>영상에서 우리 아이를 빼기 원하시면 언제든 말씀해 주세요. · TEAM REAL</footer>
+</div>
+
+<script>
+/* ====== 여기만 바꿉니다 ======
+   theme : '' 농구(검정·노랑) / 'vb' 배구(흰색·파랑) / 'bm' 배드민턴(초록·흰색)
+   lessons : 최근 수업이 맨 앞. yt = 유튜브 영상 ID(없으면 '준비 중'으로 표시)
+   blocks  : m = 그 구간 길이(분), tag = warm 몸풀기 / skill 기술 / apply 적용 / game 게임 / end 마무리
+             at = 영상에서 그 장면이 시작되는 초(없으면 누를 수 없는 칸)                              */
+var DATA={
+  demo:false, theme:'', cls:'금 20시 농구 · BASE 2', place:'1체육관 · 트레이닝 코트',
+  lessons:[
+   {date:'2026-12-04', title:'같은 자세로 던지는 슛', focus:'12월 포커스 · 민첩', yt:'',
+    kpi:[{v:'11',u:'구간',l:'수업 구성'},{v:'3',u:'가지',l:'오늘 배운 기술'},{v:'14',u:'분',l:'실제 게임 시간'}],
+    blocks:[
+     {m:9, tag:'warm', n:'러닝 · 스텝 몸풀기',d:'가볍게 달린 뒤 사이드 스텝, 꼬아 걷기, 무릎 들어 스킵'},
+     {m:11,tag:'warm', n:'움직이며 스트레칭',d:'런지에서 상체 돌리기, 손 짚고 걷기, 다리 흔들기'},
+     {m:10,tag:'warm', n:'점프와 착지',d:'앞꿈치 점프, 방향 바꿔 뛰기, 한 발 착지. 발목·무릎·고관절로 조용히 받기'},
+     {m:9, tag:'apply',n:'공격이 한 명 많을 때',d:'드리블과 골밑 득점 없이 1분씩 공격과 수비를 바꿔 가며'},
+     {m:11,tag:'apply',n:'수비가 한 명 많을 때',d:'패스로 슛 기회 만들기. 끝나고 공간을 여는 방법 이야기'},
+     {m:13,tag:'skill',n:'받아서 바로 슛',d:'둘씩 짝지어 던지고 리바운드. 가까이에서 다리 없이 팔 각도로만 던지기'},
+     {m:14,tag:'skill',n:'슛 자세 한 명씩 보기',d:'멀어져도 앞으로 밀지 않고 위로 보내 포물선 만들기'},
+     {m:15,tag:'skill',n:'박자 맞춰 받고 던지기',d:'하나 둘 셋에 받아 올라가고, 한 걸음씩 거리 늘리기'},
+     {m:10,tag:'skill',n:'같은 자세로 반복',d:'다리로 바닥을 밀어 힘을 내는 원리를 듣고, 두 개씩 마무리 슛'},
+     {m:15,tag:'game', n:'전후반 경기',d:'드리블 제한 없이 팀을 나눠 전반과 후반'},
+     {m:6, tag:'end',  n:'정리 스트레칭 · 돌아보기',d:'슛 던진 뒤 리바운드, 스크린을 말로 알려 주기'}],
+    coach:['준비했던 상황 연습을 줄이고 슛 자세를 한 명씩 길게 봤습니다. 백 개를 던지느냐 만 개를 던지느냐보다 같은 자세로 반복할 수 있느냐가 먼저라고 이야기했습니다.','수비는 드리블과 패스, 슛을 다 막을 수 없으니 무엇을 내주고 무엇을 막을지 정해야 한다고 했고, 경기에서 누구를 막을지 서로 말로 정하는 장면이 나왔습니다.'],
+    next:'12월 11일(금)', bring:'물, 실내용 농구화', home:'골대 없이 한 손으로 공을 머리 위로 곧게 밀어 올리고 손목을 끝까지 펴기, 양손 번갈아 5분', photos:[]}
+  ]
+};
+/* ====== 여기까지 ====== */
+
+var TAGS={warm:'몸풀기',skill:'기술',apply:'적용',game:'게임',end:'마무리'};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pad(n){return (n<10?'0':'')+n}
+var WD=['일','월','화','수','목','금','토'];
+function dparts(s){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return {m:+p[1],d:+p[2],w:WD[d.getDay()]}}
+function mmss(s){return Math.floor(s/60)+':'+pad(s%60)}
+var cur=0;
+
+if(DATA.theme)document.body.classList.add(DATA.theme);
+$('cls').textContent=DATA.cls;
+$('demo').hidden=!DATA.demo;
+$('legend').innerHTML=Object.keys(TAGS).map(function(k){return '<span><i class="t-'+k+'"></i>'+TAGS[k]+'</span>'}).join('');
+
+function play(L,b,i){
+  if(!L.yt||b.at==null)return;
+  $('player').innerHTML='<iframe title="수업 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(L.yt)+'?start='+(+b.at)+'&autoplay=1&rel=0&playsinline=1"></iframe>';
+  $('nowplay').innerHTML='지금 보는 장면 · <b>'+esc(b.n)+'</b>';
+  mark(i);
+  $('vsec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function mark(i){
+  Array.prototype.forEach.call(document.querySelectorAll('.blk'),function(e,k){e.classList.toggle('cur',k===i)});
+  Array.prototype.forEach.call(document.querySelectorAll('#strip i'),function(e,k){e.classList.toggle('on',k===i)});
+}
+function render(){
+  var L=DATA.lessons[cur],p=dparts(L.date);
+  $('meta').textContent=p.m+'월 '+p.d+'일('+p.w+') 수업 · '+(DATA.place||'');
+  $('title').textContent=L.title; $('focus').textContent=L.focus||'';
+  $('kpis').innerHTML=(L.kpi||[]).map(function(k){return '<div class="kpi"><b>'+esc(k.v)+'<i>'+esc(k.u)+'</i></b><span>'+esc(k.l)+'</span></div>'}).join('');
+  Array.prototype.forEach.call($('days').children,function(e,k){e.setAttribute('aria-pressed',k===cur)});
+  /* 영상 */
+  if(L.yt){$('player').innerHTML='<iframe title="수업 영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(L.yt)+'?rel=0&playsinline=1"></iframe>'}
+  else{$('player').innerHTML='<div class="empty"><div><b>영상 준비 중</b>편집이 끝나면 이 자리에 올라옵니다.</div></div>'}
+  $('nowplay').textContent='';
+  /* 수업 구성 */
+  var total=0,t=0;L.blocks.forEach(function(b){total+=b.m});
+  $('bsub').textContent='총 '+total+'분 · '+L.blocks.length+'개 구간'+(L.yt?' · ▶ 표시는 영상으로 볼 수 있는 장면':'');
+  $('strip').innerHTML=L.blocks.map(function(b){return '<i class="t-'+b.tag+'" style="flex:'+b.m+'" title="'+esc(b.n)+'"></i>'}).join('');
+  $('blocks').innerHTML=L.blocks.map(function(b,i){
+    var s=t;t+=b.m;var can=L.yt&&b.at!=null;
+    var inner='<span class="tm" style="border-color:var(--c'+i+')">'+pad(s)+'<small>~'+pad(t)+'분</small></span><span><b>'+esc(b.n)+'</b>'+(b.d?'<p>'+esc(b.d)+'</p>':'')+'</span>'+(can?'<span class="go" aria-hidden="true">▶</span>':'<span></span>');
+    return can?'<button type="button" class="blk" data-i="'+i+'" aria-label="'+esc(b.n)+' 장면 보기 ('+mmss(b.at)+')">'+inner+'</button>':'<div class="blk">'+inner+'</div>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.blk .tm'),function(e,i){
+    var probe=document.querySelectorAll('#strip i')[i];e.style.borderLeftColor=getComputedStyle(probe).backgroundColor});
+  Array.prototype.forEach.call(document.querySelectorAll('button.blk'),function(e){e.onclick=function(){var i=+e.getAttribute('data-i');play(L,L.blocks[i],i)}});
+  /* 코치 · 다음 */
+  $('csec').hidden=!(L.coach&&L.coach.length);
+  $('coach').innerHTML=(L.coach||[]).map(function(c){return '<div class="note">'+esc(c)+'</div>'}).join('');
+  $('next').textContent=L.next||'곧 안내드립니다'; $('bring').textContent=L.bring?'준비물 · '+L.bring:'';
+  $('home').textContent=L.home||'이번 주는 쉬어 가요';
+  $('psec').hidden=!(L.photos&&L.photos.length);
+  $('photos').innerHTML=(L.photos||[]).map(function(u){return '<img loading="lazy" alt="수업 사진" src="'+esc(u)+'">'}).join('');
+}
+$('days').innerHTML=DATA.lessons.map(function(L,i){var p=dparts(L.date);return '<button type="button" class="day" data-i="'+i+'" aria-pressed="false"><b>'+p.m+'.'+p.d+'</b><span>'+p.w+'요일</span></button>'}).join('');
+Array.prototype.forEach.call($('days').children,function(e){e.onclick=function(){cur=+e.getAttribute('data-i');render();window.scrollTo({top:0,behavior:'smooth'})}});
+(function(){var q=/[?&]d=(\d{4})/.exec(location.search);if(q){DATA.lessons.forEach(function(L,i){if(L.date.slice(5).replace('-','')===q[1])cur=i})}})();
+render();
+$('share').onclick=function(){
+  var L=DATA.lessons[cur],u=location.origin+location.pathname+'?d='+L.date.slice(5).replace('-','');
+  var txt='[TEAM REAL] '+DATA.cls+' 수업 소식 · '+L.title;
+  if(navigator.share){navigator.share({title:txt,text:txt,url:u}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('share').textContent='주소를 복사했어요'})}
+};
+</script>
+</body>
+</html>
