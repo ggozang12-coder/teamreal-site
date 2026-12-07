@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEAM REAL | 반별 수업 소식</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d11">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- 팀리얼 수업 소식 모아보기. 새 반 페이지(c/반id.html)를 만들면 아래 LIST 에 한 줄만 추가합니다.
+     최근 수업 날짜와 주제는 각 반 페이지에서 자동으로 읽어 옵니다. -->
+<style>
+:root{--bg:#0b0d11;--card:#151922;--line:#262c38;--ink:#f2f4f7;--soft:#cfd6e0;--muted:#9aa4b2;--accent:#ffd23f;--on:#111;--bb:#ffd23f;--vb:#4d94f5;--bm:#34c27a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:54px}
+.logo{font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.pill{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero{padding:28px 0 4px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(28px,7.6vw,42px);line-height:1.15;margin:8px 0 6px;font-weight:800;letter-spacing:-.03em}
+.meta{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-weight:700;font-size:14.5px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+h2{font-size:15px;margin:24px 0 8px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:8px;min-height:76px;border-left:5px solid var(--c)}
+.row b{display:block;font-size:17px;line-height:1.35;font-weight:800}
+.row p{margin:3px 0 0;font-size:14px;color:var(--soft);line-height:1.45}
+.row p span{color:var(--muted)}
+.row .go{width:38px;height:38px;border-radius:50%;background:#1b2130;display:grid;place-content:center;font-size:15px;color:var(--soft)}
+.row:active{border-color:var(--accent)}
+.none{color:var(--muted);font-size:14px;padding:6px 2px}
+footer{padding:28px 0 44px;color:var(--muted);font-size:12.5px;line-height:1.6}
+footer a{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap in"><a class="logo" href="/"><i></i>TEAM REAL</a><span class="pill">수업 소식</span></div></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">REAL GROWTH · CLASS REPORT</div>
+    <h1>반별 수업 소식</h1>
+    <div class="meta">우리 반을 누르면 가장 최근 수업부터 보실 수 있어요.</div>
+    <div class="tabs" id="tabs" role="group" aria-label="종목 고르기"></div>
+  </div>
+  <div id="list"></div>
+  <footer>수업 소식은 반 전체 이야기만 담습니다. 아이별 기록은 <a href="/growth">성장 기록</a>에서 이름과 보호자 번호로 보실 수 있어요. · TEAM REAL</footer>
+</div>
+<script>
+/* ====== 여기만 바꿉니다 ======
+   새 반 페이지를 만들면 한 줄 추가: id = 파일 이름(c/id.html), dow = 요일(1 월 … 6 토, 7 일), sp = bb 농구 / vb 배구 / bm 배드민턴 */
+var LIST=[
+ {id:'tue-bb',   dow:2, sp:'bb', cls:'화 18시 농구 · BASE 1'},
+ {id:'thu-elem', dow:4, sp:'bb', cls:'목 18시 농구 · BASE 1'},
+ {id:'fri-18',   dow:5, sp:'bb', cls:'금 18시 농구 · BASE 1'},
+ {id:'fri-bb2',  dow:5, sp:'bb', cls:'금 20시 농구 · BASE 2'},
+ {id:'sat-bb-11',dow:6, sp:'bb', cls:'토 11시 농구 · BASE 1'},
+ {id:'wk-vb-1',  dow:6, sp:'vb', cls:'토 14시 배구 · BASE 1'},
+ {id:'wk-vb-2',  dow:6, sp:'vb', cls:'토 16시 배구 · Performance B'},
+ {id:'sat-bm',   dow:6, sp:'bm', cls:'토 18시 배드민턴 · BASE 1'},
+ {id:'sun-bm-am',dow:7, sp:'bm', cls:'일 11시 배드민턴 · BASE 1'},
+ {id:'sun-vb-14',dow:7, sp:'vb', cls:'일 14시 배구 · BASE 1'},
+ {id:'sun-bm-pm',dow:7, sp:'bm', cls:'일 18시 배드민턴 · BASE 1'}
+];
+/* ====== 여기까지 ====== */
+var SP={all:'전체',bb:'농구',vb:'배구',bm:'배드민턴'},DN=['','월요일','화요일','수요일','목요일','금요일','토요일','일요일'],WD=['일','월','화','수','목','금','토'];
+var cur='all',$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){
+  $('tabs').innerHTML=Object.keys(SP).map(function(k){return '<button type="button" class="tab" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+SP[k]+'</button>'}).join('');
+  Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){cur=b.getAttribute('data-k');draw()}});
+  var h='',last=0,n=0;
+  LIST.forEach(function(c){
+    if(cur!=='all'&&c.sp!==cur)return;
+    if(c.dow!==last){h+='<h2>'+DN[c.dow]+'</h2>';last=c.dow}
+    n++;
+    h+='<a class="row" style="--c:var(--'+c.sp+')" href="/c/'+c.id+'.html"><span><b>'+esc(c.cls)+'</b><p>'+(c.d?'<span>'+esc(c.d)+'</span> · '+esc(c.t):'<span>최근 수업 보기</span>')+'</p></span><span class="go" aria-hidden="true">→</span></a>';
+  });
+  $('list').innerHTML=n?h:'<p class="none">아직 올라온 수업 소식이 없습니다.</p>';
+}
+draw();
+/* 각 반 페이지에서 가장 최근 수업 날짜·주제를 읽어 온다(실패해도 목록은 그대로 보인다) */
+LIST.forEach(function(c){
+  if(!window.fetch)return;
+  fetch('/c/'+c.id+'.html').then(function(r){return r.ok?r.text():''}).then(function(s){
+    var m=/\{date:'(\d{4})-(\d{2})-(\d{2})',\s*title:'([^']*)'/.exec(s);
+    if(!m)return;
+    var d=new Date(+m[1],+m[2]-1,+m[3]);
+    c.d=(+m[2])+'월 '+(+m[3])+'일('+WD[d.getDay()]+')';c.t=m[4];draw();
+  }).catch(function(){});
+});
+</script>
+</body>
+</html>
