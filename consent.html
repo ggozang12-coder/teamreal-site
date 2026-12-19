@@ -54,7 +54,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
     <li>언제든 문자(031-577-8753)로 바꾸실 수 있고, 요청하시면 올린 사진·영상을 내립니다.</li>
   </ul></div>
 
-  <form class="card" id="consent" name="consent" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <form class="card" id="consent" name="consent" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="subject" data-remove-prefix value="">
     <input type="hidden" name="form-name" value="consent">
     <p class="hidden"><label>bot <input name="bot-field"></label></p>
     <label class="l" for="c-name">아이 이름 *</label><input id="c-name" type="text" name="아이이름" required>
@@ -78,7 +78,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
   var f=document.getElementById('consent'), done=document.getElementById('done'), btn=f.querySelector('button[type=submit]');
   f.addEventListener('submit',function(e){
     e.preventDefault(); btn.disabled=true; btn.textContent='보내는 중...';
-    var fd=new FormData(f), lines=[]; fd.forEach(function(v,k){if(k!=='form-name'&&k!=='bot-field'&&v)lines.push(k+': '+v);});
+    var fd=new FormData(f), lines=[]; fd.forEach(function(v,k){if(k!=='form-name'&&k!=='bot-field'&&k!=='subject'&&v)lines.push(k+': '+v);});
     document.getElementById('sms').href='sms:01032378753?&body='+encodeURIComponent('[팀리얼 촬영·공유 동의]\n'+lines.join('\n'));
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()})
       .then(function(r){if(!r.ok)throw 0;})
@@ -88,5 +88,12 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
   document.getElementById('again').onclick=function(){f.classList.remove('hidden');done.classList.remove('on');};
 })();
 </script>
+<script>/* 메일 제목: [신청 종류] 이름 · 핵심 정보 */
+document.addEventListener('submit',function(e){var f=e.target,s=f&&f.querySelector&&f.querySelector('input[name="subject"]');if(!s)return;
+var L={trial:'체험 신청',makeup:'결석·보강',join:'입회원서',winter:'겨울특강 신청',consent:'촬영·공유 동의',rental:'대관 신청'};
+function v(n){var x=f.querySelector('[name="'+n+'"]:checked')||f.querySelector('[name="'+n+'"]:not([type=radio]):not([type=checkbox])');return x?String(x.value).trim():''}
+var id=f.getAttribute('name'),who=v('이름')||v('회원이름')||v('수강생이름')||v('아이이름');
+var ex={trial:['종목','희망시간'],makeup:['신청내용','기존수업','결석일'],join:['수강반'],winter:['반'],consent:['반'],rental:['희망날짜','시작시간','체육관','이용시간']}[id]||[];
+s.value=('['+(L[id]||id)+'] '+who+ex.map(v).filter(Boolean).map(function(x){return ' · '+x}).join('')).slice(0,140)},true);</script>
 </body>
 </html>

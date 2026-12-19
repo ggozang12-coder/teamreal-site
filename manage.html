@@ -231,7 +231,7 @@ dialog h3{font-size:20px;margin-bottom:14px}
   <form id="si" class="game"><div class="field"><label class="l" for="s2">2체육관 주소</label><input id="s2" type="text" inputmode="url" autocomplete="off"></div><div class="field"><label class="l" for="s1">1체육관 주소</label><input id="s1" type="text" inputmode="url" autocomplete="off"></div><button class="btn btn-primary" style="width:100%">저장하고 확인</button>
     <p class="help" style="margin-top:16px">쉐어잇 '캘린더 가져오기'에 넣을 우리 일정 주소</p><button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px" data-ics="2">2체육관 주소 복사</button><button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px" data-ics="1">1체육관 주소 복사</button></form>
   </section></main>
-<form name="alert" method="POST" data-netlify="true" hidden><input type="hidden" name="form-name" value="alert"><input name="제목"><textarea name="내용"></textarea></form>
+<form name="alert" method="POST" data-netlify="true" hidden><input type="hidden" name="form-name" value="alert"><input type="hidden" name="subject" data-remove-prefix><input name="제목"><textarea name="내용"></textarea></form>
 <script>
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
@@ -249,7 +249,7 @@ function post(op,b,key){return fetch('/api/'+op,{method:'POST',headers:Object.as
   var slot=function(x){return md(x.date)+' '+hh(x.s)+'~'+hh(x.e)+' '+x.g+'체육관'};
   var btn=function(t,a,main,off){return '<button class="btn '+(main?'btn-primary':'btn-ghost')+'" '+a+(off?' disabled':'')+'>'+t+'</button>'};
   /* 확정 내용은 메일로도 남긴다 (앱 · 캘린더 기록용) */
-  function mail(t,c){fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alert','제목':t,'내용':c}).toString()}).catch(function(){})}
+  function mail(t,c){fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alert',subject:'[알림] '+t,'제목':t,'내용':c}).toString()}).catch(function(){})}
   function act(b){return post('admin',b,key).then(function(r){if(r.error){say(r.error,true);load();return r}
       var t='저장했습니다.';(r.cancelled||[]).forEach(function(c){t+='\n\n픽업 취소 안내 필요: '+md(c.date)+' '+hh(c.s)+'\n'+c.list.map(function(x){return x.name+' '+x.phone+' '+x.n+'명'+(x.paid?' · 환불 '+won(x.n*8000):'')}).join('\n')});$('#out').style.whiteSpace='pre-line';say(t,(r.cancelled||[]).length>0);
       if(r.rental)mail('대관 확정: '+slot(r.rental),slot(r.rental)+'\n'+r.rental.who+' '+(r.rental.phone||'')+'\n'+(r.rental.est||'')+' '+(r.rental.memo||''));

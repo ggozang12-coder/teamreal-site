@@ -224,7 +224,7 @@ dialog h3{font-size:20px;margin-bottom:14px}
   <div id="games"><p class="sub">불러오는 중…</p></div>
   <section id="open" style="padding:0" hidden>
     <h2>원하는 시간에 새로 열기</h2>
-    <p class="sub" style="margin-bottom:12px">수업과 대관이 없는 시간만 나옵니다.</p>
+    <p class="sub" style="margin-bottom:12px">수업과 대관이 없는 시간만 나옵니다. 새 게임은 시작 3시간 전까지, 밤 10시 시작까지 열 수 있어요.</p>
     <div class="days" id="days"></div><div class="slots" id="slots"></div>
   </section>
   <div class="note" style="margin-top:28px"><b>1인 8,000원 · 선입금</b><ul><li>흰색 · 검정 상의, 실내 농구화</li><li>확정 전에 대관이 먼저 잡히면 취소될 수 있고, 입금하신 금액은 전액 돌려드립니다</li><li>만 14세 미만은 보호자가 신청해 주세요</li></ul></div>
@@ -278,7 +278,7 @@ function post(op,b,key){return fetch('/api/'+op,{method:'POST',headers:Object.as
     $('#games').innerHTML=B.games.length?B.games.map(card).join(''):'<div class="note">열린 게임이 없습니다. 아래에서 시간을 골라 첫 번째로 열어 보세요.</div>';
     var ds='';for(var i=0;i<14;i++){var d=ad(B.today,i);ds+='<button type="button" data-day="'+d+'" aria-pressed="'+(d===day)+'"><small>'+W[new Date(d+'T00:00:00Z').getUTCDay()]+'</small>'+ +d.slice(8)+'</button>'}
     $('#days').innerHTML=ds;var s='';
-    for(var h=8;h<24;h++){if(day===B.today&&h<=B.now)continue;if(B.games.some(function(m){return m.date===day&&Math.abs(m.s-h)<2}))continue;var f=free(day,h);if(f.length)s+='<button type="button" data-slot="'+h+'">'+hh(h)+'<small>'+(f.length===2?'5대5 · 3대3':f[0]===2?'5대5 체육관':'3대3')+'</small></button>'}
+    for(var h=8;h<=(B.last||22);h++){if(day===B.today&&h<B.now+(B.lead||3))continue;if(day===ad(B.today,1)&&h+24<B.now+(B.lead||3))continue;if(B.games.some(function(m){return m.date===day&&Math.abs(m.s-h)<2}))continue;var f=free(day,h);if(f.length)s+='<button type="button" data-slot="'+h+'">'+hh(h)+'<small>'+(f.length===2?'5대5 · 3대3':f[0]===2?'5대5 체육관':'3대3')+'</small></button>'}
     $('#slots').innerHTML=s||'<p class="sub" style="grid-column:1/-1;margin:0">이날은 비어 있는 시간이 없습니다.</p>';$('#open').hidden=false;
   }
   function load(first){return fetch('/api/board').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){B=x;day=day||x.today;draw();if(first&&focus){var e=$('#g-'+focus);if(e)e.scrollIntoView({block:'center'});else $('#games').insertAdjacentHTML('afterbegin','<div class="msg bad">이 게임은 취소됐거나 끝났습니다.</div>')}}).catch(function(){if(!B)$('#games').innerHTML='<div class="msg bad">명단을 불러오지 못했습니다. 새로고침해 주세요.</div>'})}

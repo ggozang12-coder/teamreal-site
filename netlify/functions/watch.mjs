@@ -12,7 +12,7 @@ export default async()=>{
   for(const c of con)if(!seen.has(ck(c))){add.push(ck(c));msgs.unshift('⚠ 겹침: '+line(c[0])+' ↔ '+line(c[1]))}
   for(const g of[1,2]){const k='e|'+g+'|'+today;if(ok[g]==='err'&&!seen.has(k)){add.push(k);msgs.push(`쉐어잇 ${g}체육관 일정을 읽지 못하고 있습니다.`)}}
   if(!msgs.length)return;
-  const r=await fetch((process.env.URL||'')+'/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alert','제목':msgs[0].slice(0,120),'내용':msgs.join('\n')}).toString()});
+  const r=await fetch((process.env.URL||'')+'/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alert',subject:'[일정 알림] '+msgs[0].slice(0,110),'제목':msgs[0].slice(0,120),'내용':msgs.join('\n')}).toString()});
   /* 메일 접수가 된 것만 '알림 보냄'으로 남긴다 */
   if(r.ok)await change(s=>{const live=new Set([...future.map(key),...con.map(ck)]);s.seen=[...new Set([...(s.seen||[]),...add])].filter(k=>k.startsWith('e|')?k.endsWith(today):live.has(k)).slice(-600)});
 };

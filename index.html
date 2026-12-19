@@ -624,7 +624,7 @@ h1,h2{font-weight:800;letter-spacing:-.03em}
     <p class="sub">체험비 30,000원 · 정규 등록 시 차감. 접수 뒤 코치가 연락드려 가능한 일정과 정원을 확인해 드립니다.</p>
     <p class="sub" data-winter style="margin-top:-12px">겨울 방학특강은 <a href='/winter?src=home' style='color:var(--accent);text-decoration:underline'>전용 신청서</a>에서 받습니다.</p>
 
-    <form id="trial" name="trial" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <form id="trial" name="trial" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="subject" data-remove-prefix value="">
       <input type="hidden" name="form-name" value="trial">
       <input type="hidden" name="결제선생" value=""><!-- 체험 수업이면 결제선생 청구서용 한 줄 자동 작성 -->
       <input type="hidden" name="종목" id="t-sport-summary" value="">
@@ -761,7 +761,7 @@ h1,h2{font-weight:800;letter-spacing:-.03em}
     </div>
 
     <!-- 항목 이름(name)은 기존 Netlify 보강 신청서와 같게 맞춰 두었습니다. 바꾸면 신청 기록의 칸이 달라집니다 -->
-    <form id="makeup" name="makeup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <form id="makeup" name="makeup" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="subject" data-remove-prefix value="">
       <input type="hidden" name="form-name" value="makeup">
       <input type="hidden" name="유입" value="direct">
       <p class="hidden"><label>bot <input name="bot-field"></label></p>
@@ -920,7 +920,7 @@ h1,h2{font-weight:800;letter-spacing:-.03em}
   /* 신청서 보내기 (Netlify Forms) — 접수가 안 되면 문자로 보낼 수 있게 */
   function summary(f,head){
     var fd=new FormData(f),lines=[],seen={};
-    fd.forEach(function(v,k){ if(k==='form-name'||k==='bot-field'||!v)return; if(seen[k]){seen[k].v+=', '+v;return;} seen[k]={k:k,v:v};lines.push(seen[k]); });
+    fd.forEach(function(v,k){ if(k==='form-name'||k==='bot-field'||k==='subject'||!v)return; if(seen[k]){seen[k].v+=', '+v;return;} seen[k]={k:k,v:v};lines.push(seen[k]); });
     return head+'\n'+lines.map(function(o){return o.k+': '+o.v}).join('\n');
   }
   function wire(form,box,head,okTitle,okText,check,after){
@@ -1015,5 +1015,12 @@ h1,h2{font-weight:800;letter-spacing:-.03em}
   route();
 })();
 </script>
+<script>/* 메일 제목: [신청 종류] 이름 · 핵심 정보 */
+document.addEventListener('submit',function(e){var f=e.target,s=f&&f.querySelector&&f.querySelector('input[name="subject"]');if(!s)return;
+var L={trial:'체험 신청',makeup:'결석·보강',join:'입회원서',winter:'겨울특강 신청',consent:'촬영·공유 동의',rental:'대관 신청'};
+function v(n){var x=f.querySelector('[name="'+n+'"]:checked')||f.querySelector('[name="'+n+'"]:not([type=radio]):not([type=checkbox])');return x?String(x.value).trim():''}
+var id=f.getAttribute('name'),who=v('이름')||v('회원이름')||v('수강생이름')||v('아이이름');
+var ex={trial:['종목','희망시간'],makeup:['신청내용','기존수업','결석일'],join:['수강반'],winter:['반'],consent:['반'],rental:['희망날짜','시작시간','체육관','이용시간']}[id]||[];
+s.value=('['+(L[id]||id)+'] '+who+ex.map(v).filter(Boolean).map(function(x){return ' · '+x}).join('')).slice(0,140)},true);</script>
 </body>
 </html>
