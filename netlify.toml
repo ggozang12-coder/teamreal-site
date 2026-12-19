@@ -1,0 +1,7 @@
+# 공개할 파일만 dist 로 복사해 게시한다 (함수 코드 · README 는 공개하지 않음)
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r *.html _headers c g img dist/"
+  publish = "dist"
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
