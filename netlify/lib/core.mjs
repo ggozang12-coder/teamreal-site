@@ -66,7 +66,7 @@ export async function shareit(st,get=fetch){
   const ext=[],ok={};
   await Promise.all([1,2].map(async g=>{
     const u=st.shareit[g];if(!u){ok[g]='off';return}
-    try{const r=await get(u,{signal:AbortSignal.timeout(6000)});const t=await r.text();if(!r.ok||!t.includes('BEGIN:VCALENDAR'))throw 0;ext.push(...parseIcs(t,g));ok[g]='ok'}catch{ok[g]='err'}
+    try{const r=await get(u,{signal:AbortSignal.timeout(6000)});const t=await r.text();if(!r.ok||!t.includes('BEGIN:VCALENDAR'))throw 0;ext.push(...parseIcs(t,g).filter(x=>!/^팀리얼/.test(x.t)));ok[g]='ok'}catch{ok[g]='err'}
   }));
   return{ext,ok};
 }
