@@ -7,9 +7,9 @@ const id=()=>randomBytes(5).toString('hex');
 const txt=(v,n)=>String(v??'').replace(/[\u0000-\u001f<>]/g,' ').trim().slice(0,n);
 const tel=v=>{const t=String(v??'').replace(/\D/g,'');return /^01\d{8,9}$/.test(t)?t:''};
 const E=(error,code)=>({error,code});
-const when=(d,s)=>{const n=C.kst();return /^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))&&Number.isInteger(s)&&s>=0&&s<24&&(d>n.date||(d===n.date&&s>n.h))&&C.dayNo(d)-C.dayNo(n.date)<=90};
+const when=(d,s,top=24)=>{const n=C.kst();return /^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))&&Number.isInteger(s)&&s>=0&&s<top&&(d>n.date||(d===n.date&&s>n.h))&&C.dayNo(d)-C.dayNo(n.date)<=90};
 const W='일월화수목금토';
-const md=(d,s)=>`${+d.slice(5,7)}/${+d.slice(8)}(${W[new Date(d+'T00:00:00Z').getUTCDay()]}) ${C.hh(s)}`;
+const md=(d,s)=>`${+d.slice(5,7)}/${+d.slice(8)}(${W[new Date(d+'T00:00:00Z').getUTCDay()]}) ${s>=24?'24:00':C.hh(s)}`;
 /* 알림 신청서(alert)로 보내 메일로 받는다. 실패해도 신청은 그대로 둔다 */
 const notify=async(req,subject,body)=>{try{await fetch(new URL(req.url).origin+'/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alert',subject,'제목':subject,'내용':body}).toString(),signal:AbortSignal.timeout(4000)})}catch{}};
 const isAdmin=r=>{const a=createHash('sha256').update(r.headers.get('x-key')||'').digest(),b=Buffer.from(C.ADMIN_HASH,'hex');return timingSafeEqual(a,b)};
@@ -39,12 +39,12 @@ export default async req=>{
     const name=txt(b.name,12),phone=tel(b.phone),n=+b.n;
     if([...name].length<2)return J(E('이름을 적어 주세요.'));if(!phone)return J(E('휴대폰 번호를 확인해 주세요.'));
     if(!Number.isInteger(n)||n<1||n>C.MAX)return J(E('인원을 확인해 주세요.'));
-    if(p==='game'&&!when(b.date,b.s))return J(E('지난 시간이거나 신청할 수 없는 날짜입니다.'));
-    if(p==='game'){const k=C.kst();if(b.s>C.LAST||C.dayNo(b.date)*24+b.s<C.dayNo(k.date)*24+k.h+C.LEAD)return J(E(`새 게임은 시작 ${C.LEAD}시간 전까지, ${C.LAST}시 시작까지만 열 수 있어요.`))}
+    if(p==='game'&&!when(b.date,b.s,C.LAST+1))return J(E('지난 시간이거나 신청할 수 없는 날짜입니다.'));
+    if(p==='game'){const k=C.kst();if(b.s>C.LAST||C.dayNo(b.date)*24+b.s<C.dayNo(k.date)*24+k.h+C.LEAD)return J(E(`새 게임은 시작 ${C.LEAD}시간 전까지, 밤 12시 시작(새벽 2시 끝)까지 열 수 있어요.`))}
     const{ext}=await C.shareit((await read()).st),token=id()+id();
     const out=await change(st=>{
       purge(st);let m;
-      if(p==='join'){m=st.games.find(x=>x.id===b.id);if(!m||m.status==='취소')return E('취소된 게임입니다.',404);if(!when(m.date,m.s))return E('이미 시작한 게임입니다.')}
+      if(p==='join'){m=st.games.find(x=>x.id===b.id);if(!m||m.status==='취소')return E('취소된 게임입니다.',404);if(!when(m.date,m.s,C.LAST+1))return E('이미 시작한 게임입니다.')}
       else{
         /* 같은 시간대에 열린 게임이 있으면 새로 만들지 않고 거기로 모은다 */
         m=st.games.find(x=>x.status!=='취소'&&x.date===b.date&&Math.abs(x.s-b.s)<C.GAME);

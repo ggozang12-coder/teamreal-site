@@ -224,7 +224,7 @@ dialog h3{font-size:20px;margin-bottom:14px}
   <div id="games"><p class="sub">불러오는 중…</p></div>
   <section id="open" style="padding:0" hidden>
     <h2>원하는 시간에 새로 열기</h2>
-    <p class="sub" style="margin-bottom:12px">수업과 대관이 없는 시간만 나옵니다. 새 게임은 시작 3시간 전까지, 밤 10시 시작까지 열 수 있어요.</p>
+    <p class="sub" style="margin-bottom:12px">수업과 대관이 없는 시간만 나옵니다. 새 게임은 시작 3시간 전까지, 밤 12시 시작(새벽 2시 끝)까지 열 수 있어요.</p>
     <div class="days" id="days"></div><div class="slots" id="slots"></div>
   </section>
   <div class="note" style="margin-top:28px"><b>1인 8,000원 · 선입금</b><ul><li>흰색 · 검정 상의, 실내 농구화</li><li>확정 전에 대관이 먼저 잡히면 취소될 수 있고, 입금하신 금액은 전액 돌려드립니다</li><li>만 14세 미만은 보호자가 신청해 주세요</li></ul></div>
@@ -249,7 +249,7 @@ dialog h3{font-size:20px;margin-bottom:14px}
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
-var won=function(n){return n.toLocaleString('ko-KR')+'원'}, hh=function(h){return ('0'+Math.floor(h)%24).slice(-2)+':'+(h%1?'30':'00')};
+var won=function(n){return n.toLocaleString('ko-KR')+'원'}, hh=function(h){h=h>24?h-24:h;return ('0'+Math.floor(h)).slice(-2)+':'+(h%1?'30':'00')};
 var dn=function(d){return Math.round(Date.parse(d+'T00:00:00Z')/864e5)}, ad=function(d,n){return new Date((dn(d)+n)*864e5).toISOString().slice(0,10)};
 var W='일월화수목금토', md=function(d){return +d.slice(5,7)+'/'+ +d.slice(8)+' ('+W[new Date(d+'T00:00:00Z').getUTCDay()]+')'};
 function copy(t,btn){var l=btn.textContent;function ok(){btn.textContent='복사했어요';setTimeout(function(){btn.textContent=l},1800)}

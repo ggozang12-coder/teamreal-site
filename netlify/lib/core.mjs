@@ -3,7 +3,7 @@ export const ADMIN_HASH='a2b41c693cdff2b03c5622f3024e14161718118e2d220962451e31f
 export const ACCOUNT='카카오뱅크 3333-02-0985230';
 export const FEE=8000, MIN3=8, MIN5=12, MAX=15, GAME=2;
 /* 새 게임은 시작 LEAD시간 전까지, LAST시 시작까지만 연다 */
-export const LEAD=3, LAST=22;
+export const LEAD=3, LAST=24; /* 24 = 밤 12시 시작 · 새벽 2시 끝 */
 
 /* ✏️ 매주 막는 시간 (수업). g 체육관 · d 요일(0 일 ~ 6 토) · s~e 시각 · from/until 기간 */
 export const CLASSES=[
