@@ -10,7 +10,10 @@ export default async()=>{
   const future=ext.filter(x=>x.date>=today),con=C.conflicts(st,ext,today),seen=new Set(st.seen||[]),add=[];
   for(const x of future)if(!seen.has(key(x))){add.push(key(x));msgs.push('새 예약: '+line(x))}
   for(const c of con)if(!seen.has(ck(c))){add.push(ck(c));msgs.unshift('⚠ 겹침: '+line(c[0])+' ↔ '+line(c[1]))}
-  for(const g of[1,2]){const k='e|'+g+'|'+today;if(ok[g]==='err'&&!seen.has(k)){add.push(k);msgs.push(`쉐어잇 ${g}체육관 일정을 읽지 못하고 있습니다.`)}}
+  /* 쉐어잇이 잠깐 느린 건 넘기고, 45분(3번) 연속 못 읽을 때만 알린다 */
+  const fail={...(st.fail||{})};for(const g of[1,2])fail[g]=ok[g]==='err'?(fail[g]||0)+1:0;
+  await change(s=>{s.fail=fail});
+  for(const g of[1,2]){const k='e|'+g+'|'+today;if(fail[g]>=3&&!seen.has(k)){add.push(k);msgs.push(`쉐어잇 ${g}체육관 일정을 45분째 읽지 못하고 있습니다. 쉐어잇 캘린더 주소를 확인해 주세요.`)}}
   if(!msgs.length)return;
   const r=await fetch((process.env.URL||'')+'/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alert',subject:'[일정 알림] '+msgs[0].slice(0,110),'제목':msgs[0].slice(0,120),'내용':msgs.join('\n')}).toString()});
   /* 메일 접수가 된 것만 '알림 보냄'으로 남긴다 */
