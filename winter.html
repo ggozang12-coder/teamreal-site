@@ -173,6 +173,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px}
 @media(min-width:680px){.facts{grid-template-columns:repeat(4,1fr)}.levels{grid-template-columns:repeat(2,1fr)}.cur{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<!-- Danggeun Market Code -->
+<script>
+  (function (w, d) {
+    if (w.karrotPixel) return;
+    var k = { stub: true, queue: [] };
+    k.init = function () { k.queue.push(['init', arguments, Date.now()]); };
+    k.track = function () { k.queue.push(['track', arguments, Date.now()]); };
+    w.karrotPixel = k;
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://karrot-pixel.business.daangn.com/karrot-pixel.js';
+    var f = d.getElementsByTagName('script')[0];
+    f && f.parentNode ? f.parentNode.insertBefore(s, f) : d.head.appendChild(s);
+  })(window, document);
+  window.karrotPixel.init('1798218301990129001');
+  window.karrotPixel.track('ViewPage');
+</script>
+<!-- End Danggeun Market Code -->
 </head>
 <body>
 
@@ -703,7 +721,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px}
     btn.disabled=true;btn.textContent='보내는 중...';
     sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(summary());
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
-      .then(function(r){if(!r.ok)throw 0;$('.rt',box).textContent='신청이 접수됐어요';$('.rx',box).textContent='자리를 확인한 뒤 결제 안내를 보내드릴게요.';sms.classList.add('hidden');})
+      .then(function(r){if(!r.ok)throw 0;try{window.karrotPixel&&window.karrotPixel.track('SubmitApplication')}catch(e){};$('.rt',box).textContent='신청이 접수됐어요';$('.rx',box).textContent='자리를 확인한 뒤 결제 안내를 보내드릴게요.';sms.classList.add('hidden');})
       .catch(function(){
         $('.rt',box).textContent='문자로 한 번만 보내 주세요';
         $('.rx',box).textContent='온라인 접수가 연결되지 않았어요. 아래 버튼을 누르면 작성 내용이 담긴 문자가 열립니다.';

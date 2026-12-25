@@ -186,6 +186,24 @@ input[type=date]{width:100%;font:inherit;font-size:16px;color:var(--ink);backgro
 .page{padding-top:32px;padding-bottom:48px}
 body{padding-bottom:0}
 </style>
+<!-- Danggeun Market Code -->
+<script>
+  (function (w, d) {
+    if (w.karrotPixel) return;
+    var k = { stub: true, queue: [] };
+    k.init = function () { k.queue.push(['init', arguments, Date.now()]); };
+    k.track = function () { k.queue.push(['track', arguments, Date.now()]); };
+    w.karrotPixel = k;
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://karrot-pixel.business.daangn.com/karrot-pixel.js';
+    var f = d.getElementsByTagName('script')[0];
+    f && f.parentNode ? f.parentNode.insertBefore(s, f) : d.head.appendChild(s);
+  })(window, document);
+  window.karrotPixel.init('1798218301990129001');
+  window.karrotPixel.track('ViewPage');
+</script>
+<!-- End Danggeun Market Code -->
 </head>
 <body>
 <div class="top"><div class="wrap in"><a class="logo" href="/"><i></i>TEAM REAL</a><a class="member" href="/policy.html#rental">대관 요금표</a></div></div>
@@ -289,7 +307,7 @@ body{padding-bottom:0}
       fetch('/api/rental',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({date:v('희망날짜'),g:parseInt(v('체육관'),10),s:parseInt(v('시작시간'),10),len:parseInt(v('이용시간'),10),name:v('이름'),team:v('팀이름'),phone:v('연락처'),n:parseInt(v('인원'),10)||'',use:v('목적'),sport:v('종목'),memo:(v('냉난방')==='사용'?'냉난방 사용 ':'')+v('메모'),est:v('예상금액'),website:v('bot-field')})})
         .then(function(r){return r.json().then(function(j){if(r.status===409||r.status===400)throw{msg:j.error}})}).catch(function(x){if(x&&x.msg)throw x})
       .then(function(){return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})})
-        .then(function(r){if(!r.ok)throw 0;$('.rt',box).textContent='신청이 접수됐어요';$('.rx',box).textContent='아직 확정은 아닙니다. 일정을 확인하고 남겨 주신 번호로 연락드리겠습니다.';sms.classList.add('hidden');
+        .then(function(r){if(!r.ok)throw 0;try{window.karrotPixel&&window.karrotPixel.track('SubmitApplication')}catch(e){};$('.rt',box).textContent='신청이 접수됐어요';$('.rx',box).textContent='아직 확정은 아닙니다. 일정을 확인하고 남겨 주신 번호로 연락드리겠습니다.';sms.classList.add('hidden');
           form.reset();$('[data-hours]',form).value='20:00';$('[name="유입"]',form).value=src;state();})
         .catch(function(x){if(x&&x.msg){show(form,x.msg,true);stay=true;return}$('.rt',box).textContent='문자로 한 번만 보내 주세요';$('.rx',box).textContent='온라인 접수가 연결되지 않았어요. 아래 버튼을 누르면 작성 내용이 담긴 문자가 열립니다.';sms.classList.remove('hidden');})
         .finally(function(){btn.disabled=false;btn.textContent=label;if(stay){stay=false;return}form.classList.add('hidden');box.classList.add('on');btn.disabled=false;btn.textContent=label;box.scrollIntoView({behavior:'smooth',block:'center'});});
