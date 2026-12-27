@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://resilient-piroshki-b0579f.netlify.app/sitemap.xml
